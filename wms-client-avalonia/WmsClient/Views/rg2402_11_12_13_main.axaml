@@ -85,7 +85,7 @@
 
     <SplitView.Content>
       <DockPanel Background="{DynamicResource Wms.PageBrush}">
-        <Border DockPanel.Dock="Top" Classes="topBar">
+        <Border x:Name="TopBar" DockPanel.Dock="Top" Classes="topBar" PointerPressed="OnTitleBarPressed">
           <Grid ColumnDefinitions="Auto,*,Auto">
             <Button Grid.Column="0" Classes="iconButton" Command="{Binding ToggleMenuCommand}" ToolTip.Tip="收起 / 展开菜单">
               <controls:Icon Data="{StaticResource Icon.Menu}" />

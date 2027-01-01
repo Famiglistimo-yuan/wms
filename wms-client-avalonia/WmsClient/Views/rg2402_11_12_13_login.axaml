@@ -4,8 +4,8 @@
              xmlns:controls="using:WmsClient.Controls"
              x:Class="WmsClient.Views.LoginView"
              x:DataType="vm:LoginViewModel">
-  <Panel>
-    <!-- 深蓝底 + 两团品牌色柔光，呼应 logo -->
+  <Panel PointerPressed="OnBackgroundPressed">
+    <!-- 深蓝底 + 两团品牌色柔光，呼应 logo；点在背景上可拖动窗口 -->
     <Panel.Background>
       <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
         <GradientStop Color="#0B1020" Offset="0" />

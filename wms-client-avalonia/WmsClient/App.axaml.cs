@@ -58,7 +58,10 @@ public partial class App : Application
                 _ = dialogs.ErrorAsync(e.Exception.Message, "未处理的异常");
             };
 
+            var placement = provider.GetRequiredService<WindowPlacement>();
             desktop.MainWindow = new MainWindow { DataContext = provider.GetRequiredService<MainWindowViewModel>() };
+            placement.Apply(desktop.MainWindow);
+            desktop.MainWindow.Closing += (_, _) => placement.Save(desktop.MainWindow);
             desktop.Exit += (_, _) => provider.Dispose();
 
             // 登录态恢复：有存档先进主界面，再后台校验 /api/auth/me 刷新权限集
