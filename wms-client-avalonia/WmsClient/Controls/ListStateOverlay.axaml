@@ -4,14 +4,19 @@
              x:Class="WmsClient.Controls.ListStateOverlay"
              x:DataType="controls:ListStateOverlay"
              IsVisible="{Binding IsOverlayVisible, RelativeSource={RelativeSource Self}}">
-  <!-- 盖在表格上的半透明遮罩：加载中转圈、空数据 / 失败显示文案 -->
-  <Border Background="{DynamicResource Wms.OverlayBrush}" CornerRadius="8">
-    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
-      <ProgressBar IsIndeterminate="True" Width="140"
+  <!-- 盖在内容区上的状态层：加载中转圈；空数据用收件箱图标 + 文案；失败用警告图标 + 文案 -->
+  <Panel>
+    <Border Background="{DynamicResource Wms.OverlayBrush}" CornerRadius="12" />
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12" MaxWidth="520">
+      <ProgressBar IsIndeterminate="True" Width="140" HorizontalAlignment="Center"
                    IsVisible="{Binding IsLoading, RelativeSource={RelativeSource AncestorType=controls:ListStateOverlay}}" />
+      <controls:Icon Data="{StaticResource Icon.Inbox}" Size="44" HorizontalAlignment="Center" Foreground="{DynamicResource Wms.Text3Brush}"
+                     IsVisible="{Binding IsEmpty, RelativeSource={RelativeSource AncestorType=controls:ListStateOverlay}}" />
+      <controls:Icon Data="{StaticResource Icon.Alert}" Size="40" HorizontalAlignment="Center" Foreground="{DynamicResource Wms.WarningBrush}"
+                     IsVisible="{Binding IsFailed, RelativeSource={RelativeSource AncestorType=controls:ListStateOverlay}}" />
       <TextBlock Text="{Binding Message, RelativeSource={RelativeSource AncestorType=controls:ListStateOverlay}}"
                  Classes="secondary" FontSize="14" HorizontalAlignment="Center"
-                 TextWrapping="Wrap" MaxWidth="520" TextAlignment="Center" />
+                 TextWrapping="Wrap" TextAlignment="Center" />
     </StackPanel>
-  </Border>
+  </Panel>
 </UserControl>

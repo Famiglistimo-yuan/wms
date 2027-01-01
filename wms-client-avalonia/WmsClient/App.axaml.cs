@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
+using System.Globalization;
 using Microsoft.Extensions.DependencyInjection;
 using WmsClient.Services;
 using WmsClient.ViewModels;
@@ -17,7 +18,14 @@ public partial class App : Application
 {
     private ServiceProvider? _provider;
 
-    public override void Initialize() => AvaloniaXamlLoader.Load(this);
+    public override void Initialize()
+    {
+        // 界面文化固定为中文：日期控件的月份、星期等随之本地化（数字与日期的序列化在代码里显式用 InvariantCulture，不受影响）
+        var zh = CultureInfo.GetCultureInfo("zh-CN");
+        CultureInfo.DefaultThreadCurrentCulture = zh;
+        CultureInfo.DefaultThreadCurrentUICulture = zh;
+        AvaloniaXamlLoader.Load(this);
+    }
 
     public override void OnFrameworkInitializationCompleted()
     {

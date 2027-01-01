@@ -1,107 +1,529 @@
 <Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:WmsClient.Controls">
 
-  <!-- 主题调色板：浅色 / 深色各一份，Default 跟随系统时按实际主题取 Light 或 Dark。
-       侧栏固定深色（深蓝灰），内容区随主题。 -->
+  <!-- =====================================================================================
+       WMS 设计系统（ADR-012 Avalonia 第二客户端）
+       1) 主题令牌：品牌色 / 中性色 / 语义色 / 侧栏 / 阴影，浅色、深色各一份，Default 跟随系统。
+       2) Fluent 与 DataGrid 资源覆盖：不重写控件模板，只换它们的主题资源键（ButtonBackground、
+          TextControlBorderBrushFocused、DataGridColumnHeaderBackgroundBrush 等），全局统一观感。
+       3) 控件类样式：按钮四型三尺寸、徽标、卡片、工具栏、表格卡、文字层级。
+       ===================================================================================== -->
+
   <Styles.Resources>
     <ResourceDictionary>
       <ResourceDictionary.ThemeDictionaries>
 
+        <!-- ============================ 浅色 ============================ -->
         <ResourceDictionary x:Key="Light">
-          <SolidColorBrush x:Key="Wms.PageBrush" Color="#F3F4F6" />
+          <!-- 品牌色：取自 logo 的紫蓝渐变 -->
+          <SolidColorBrush x:Key="Wms.Brand" Color="#7C5CFC" />
+          <SolidColorBrush x:Key="Wms.BrandHover" Color="#6A48F5" />
+          <SolidColorBrush x:Key="Wms.BrandPressed" Color="#5B3BE0" />
+          <SolidColorBrush x:Key="Wms.OnBrand" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Wms.BrandTint" Color="#1F7C5CFC" />
+          <SolidColorBrush x:Key="Wms.BrandTintStrong" Color="#347C5CFC" />
+          <LinearGradientBrush x:Key="Wms.BrandGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#8B5CF6" Offset="0" />
+            <GradientStop Color="#6366F1" Offset="1" />
+          </LinearGradientBrush>
+          <LinearGradientBrush x:Key="Wms.BrandGradientHover" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#7C4DF0" Offset="0" />
+            <GradientStop Color="#575BE6" Offset="1" />
+          </LinearGradientBrush>
+          <!-- 中性色 -->
+          <SolidColorBrush x:Key="Wms.PageBrush" Color="#F6F7FB" />
           <SolidColorBrush x:Key="Wms.SurfaceBrush" Color="#FFFFFF" />
-          <SolidColorBrush x:Key="Wms.BorderBrush" Color="#E5E7EB" />
-          <SolidColorBrush x:Key="Wms.TextBrush" Color="#111827" />
-          <SolidColorBrush x:Key="Wms.TextSecondaryBrush" Color="#6B7280" />
-          <SolidColorBrush x:Key="Wms.AccentBrush" Color="#2563EB" />
-          <SolidColorBrush x:Key="Wms.AccentHoverBrush" Color="#1D4ED8" />
-          <SolidColorBrush x:Key="Wms.ErrorBgBrush" Color="#FEE2E2" />
-          <SolidColorBrush x:Key="Wms.ErrorTextBrush" Color="#B91C1C" />
-          <SolidColorBrush x:Key="Wms.SuccessBgBrush" Color="#DCFCE7" />
-          <SolidColorBrush x:Key="Wms.SuccessTextBrush" Color="#15803D" />
+          <SolidColorBrush x:Key="Wms.Surface2Brush" Color="#F3F4F8" />
+          <SolidColorBrush x:Key="Wms.Surface3Brush" Color="#E9EBF2" />
+          <SolidColorBrush x:Key="Wms.BorderBrush" Color="#E6E8EF" />
+          <SolidColorBrush x:Key="Wms.BorderStrongBrush" Color="#CFD4E0" />
+          <SolidColorBrush x:Key="Wms.TextBrush" Color="#0F172A" />
+          <SolidColorBrush x:Key="Wms.Text2Brush" Color="#475569" />
+          <SolidColorBrush x:Key="Wms.Text3Brush" Color="#94A3B8" />
+          <!-- 语义色 -->
+          <SolidColorBrush x:Key="Wms.SuccessBrush" Color="#10B981" />
+          <SolidColorBrush x:Key="Wms.SuccessTintBrush" Color="#1F10B981" />
+          <SolidColorBrush x:Key="Wms.WarningBrush" Color="#F59E0B" />
+          <SolidColorBrush x:Key="Wms.WarningTintBrush" Color="#1FF59E0B" />
+          <SolidColorBrush x:Key="Wms.DangerBrush" Color="#EF4444" />
+          <SolidColorBrush x:Key="Wms.DangerTintBrush" Color="#1FEF4444" />
+          <SolidColorBrush x:Key="Wms.InfoBrush" Color="#3B82F6" />
+          <SolidColorBrush x:Key="Wms.InfoTintBrush" Color="#1F3B82F6" />
+          <!-- 侧栏（跟随主题） -->
+          <SolidColorBrush x:Key="Wms.SidebarBrush" Color="#FBFBFE" />
+          <SolidColorBrush x:Key="Wms.SidebarHoverBrush" Color="#F0F0F7" />
+          <SolidColorBrush x:Key="Wms.SidebarActiveBrush" Color="#EEEAFF" />
+          <SolidColorBrush x:Key="Wms.SidebarTextBrush" Color="#334155" />
+          <SolidColorBrush x:Key="Wms.SidebarSectionBrush" Color="#8A94A6" />
+          <SolidColorBrush x:Key="Wms.SidebarBorderBrush" Color="#E9EAF0" />
+          <!-- 遮罩与阴影 -->
           <SolidColorBrush x:Key="Wms.OverlayBrush" Color="#CCFFFFFF" />
-          <SolidColorBrush x:Key="Wms.SidebarBrush" Color="#0F172A" />
-          <SolidColorBrush x:Key="Wms.SidebarTextBrush" Color="#CBD5E1" />
-          <SolidColorBrush x:Key="Wms.SidebarSectionBrush" Color="#64748B" />
-          <SolidColorBrush x:Key="Wms.SidebarHoverBrush" Color="#1E293B" />
+          <BoxShadows x:Key="Wms.CardShadow">0 1 2 0 #0A0F172A, 0 4 12 0 #0A0F172A</BoxShadows>
+          <BoxShadows x:Key="Wms.DialogShadow">0 24 64 0 #330F172A</BoxShadows>
+          <BoxShadows x:Key="Wms.PopupShadow">0 8 24 0 #1A0F172A</BoxShadows>
+
+          <!-- Fluent 资源覆盖：按钮默认即「次级」（描边），主按钮用 Classes="primary" -->
+          <SolidColorBrush x:Key="ButtonBackground" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#F3F4F8" />
+          <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#E9EBF2" />
+          <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="#F3F4F8" />
+          <SolidColorBrush x:Key="ButtonBorderBrush" Color="#CFD4E0" />
+          <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#CFD4E0" />
+          <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="#CFD4E0" />
+          <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="#E6E8EF" />
+          <SolidColorBrush x:Key="ButtonForeground" Color="#0F172A" />
+          <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#0F172A" />
+          <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#0F172A" />
+          <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="#94A3B8" />
+          <!-- 输入控件 -->
+          <SolidColorBrush x:Key="TextControlBackground" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="#F3F4F8" />
+          <SolidColorBrush x:Key="TextControlBorderBrush" Color="#CFD4E0" />
+          <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#B4BBCB" />
+          <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#7C5CFC" />
+          <SolidColorBrush x:Key="TextControlBorderBrushDisabled" Color="#E6E8EF" />
+          <SolidColorBrush x:Key="TextControlForeground" Color="#0F172A" />
+          <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#0F172A" />
+          <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#0F172A" />
+          <SolidColorBrush x:Key="TextControlForegroundDisabled" Color="#94A3B8" />
+          <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#94A3B8" />
+          <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#94A3B8" />
+          <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#A3ADC2" />
+          <SolidColorBrush x:Key="TextControlPlaceholderForegroundDisabled" Color="#B7C0CF" />
+          <Color x:Key="TextControlSelectionHighlightColor">#347C5CFC</Color>
+          <!-- 下拉 -->
+          <SolidColorBrush x:Key="ComboBoxBackground" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxBackgroundDisabled" Color="#F3F4F8" />
+          <SolidColorBrush x:Key="ComboBoxBackgroundUnfocused" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#CFD4E0" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#B4BBCB" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrushPressed" Color="#7C5CFC" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrushDisabled" Color="#E6E8EF" />
+          <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#E6E8EF" />
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="#F3F4F8" />
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed" Color="#E9EBF2" />
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="#EEEAFF" />
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="#E3DCFF" />
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed" Color="#E3DCFF" />
+          <!-- 表格 -->
+          <SolidColorBrush x:Key="DataGridColumnHeaderBackgroundBrush" Color="#F9FAFC" />
+          <SolidColorBrush x:Key="DataGridColumnHeaderForegroundBrush" Color="#64748B" />
+          <SolidColorBrush x:Key="DataGridColumnHeaderHoveredBackgroundBrush" Color="#F3F4F8" />
+          <SolidColorBrush x:Key="DataGridColumnHeaderPressedBackgroundBrush" Color="#E9EBF2" />
+          <SolidColorBrush x:Key="DataGridRowBackgroundBrush" Color="#FFFFFF" />
+          <Color x:Key="DataGridRowHoveredBackgroundColor">#F7F8FB</Color>
+          <SolidColorBrush x:Key="DataGridRowSelectedBackgroundBrush" Color="#EEEAFF" />
+          <SolidColorBrush x:Key="DataGridRowSelectedHoveredBackgroundBrush" Color="#E3DCFF" />
+          <SolidColorBrush x:Key="DataGridRowSelectedUnfocusedBackgroundBrush" Color="#EEEAFF" />
+          <SolidColorBrush x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundBrush" Color="#E3DCFF" />
+          <SolidColorBrush x:Key="DataGridCellBackgroundBrush" Color="#00FFFFFF" />
+          <SolidColorBrush x:Key="DataGridGridLinesBrush" Color="#00FFFFFF" />
+          <SolidColorBrush x:Key="DataGridCellFocusVisualPrimaryBrush" Color="#7C5CFC" />
+          <SolidColorBrush x:Key="DataGridCellFocusVisualSecondaryBrush" Color="#00FFFFFF" />
         </ResourceDictionary>
 
+        <!-- ============================ 跟随系统时的兜底（同浅色） ============================ -->
         <ResourceDictionary x:Key="Default">
-          <SolidColorBrush x:Key="Wms.PageBrush" Color="#F3F4F6" />
+          <SolidColorBrush x:Key="Wms.Brand" Color="#7C5CFC" />
+          <SolidColorBrush x:Key="Wms.BrandHover" Color="#6A48F5" />
+          <SolidColorBrush x:Key="Wms.BrandPressed" Color="#5B3BE0" />
+          <SolidColorBrush x:Key="Wms.OnBrand" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Wms.BrandTint" Color="#1F7C5CFC" />
+          <SolidColorBrush x:Key="Wms.BrandTintStrong" Color="#347C5CFC" />
+          <LinearGradientBrush x:Key="Wms.BrandGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#8B5CF6" Offset="0" />
+            <GradientStop Color="#6366F1" Offset="1" />
+          </LinearGradientBrush>
+          <LinearGradientBrush x:Key="Wms.BrandGradientHover" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#7C4DF0" Offset="0" />
+            <GradientStop Color="#575BE6" Offset="1" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="Wms.PageBrush" Color="#F6F7FB" />
           <SolidColorBrush x:Key="Wms.SurfaceBrush" Color="#FFFFFF" />
-          <SolidColorBrush x:Key="Wms.BorderBrush" Color="#E5E7EB" />
-          <SolidColorBrush x:Key="Wms.TextBrush" Color="#111827" />
-          <SolidColorBrush x:Key="Wms.TextSecondaryBrush" Color="#6B7280" />
-          <SolidColorBrush x:Key="Wms.AccentBrush" Color="#2563EB" />
-          <SolidColorBrush x:Key="Wms.AccentHoverBrush" Color="#1D4ED8" />
-          <SolidColorBrush x:Key="Wms.ErrorBgBrush" Color="#FEE2E2" />
-          <SolidColorBrush x:Key="Wms.ErrorTextBrush" Color="#B91C1C" />
-          <SolidColorBrush x:Key="Wms.SuccessBgBrush" Color="#DCFCE7" />
-          <SolidColorBrush x:Key="Wms.SuccessTextBrush" Color="#15803D" />
+          <SolidColorBrush x:Key="Wms.Surface2Brush" Color="#F3F4F8" />
+          <SolidColorBrush x:Key="Wms.Surface3Brush" Color="#E9EBF2" />
+          <SolidColorBrush x:Key="Wms.BorderBrush" Color="#E6E8EF" />
+          <SolidColorBrush x:Key="Wms.BorderStrongBrush" Color="#CFD4E0" />
+          <SolidColorBrush x:Key="Wms.TextBrush" Color="#0F172A" />
+          <SolidColorBrush x:Key="Wms.Text2Brush" Color="#475569" />
+          <SolidColorBrush x:Key="Wms.Text3Brush" Color="#94A3B8" />
+          <SolidColorBrush x:Key="Wms.SuccessBrush" Color="#10B981" />
+          <SolidColorBrush x:Key="Wms.SuccessTintBrush" Color="#1F10B981" />
+          <SolidColorBrush x:Key="Wms.WarningBrush" Color="#F59E0B" />
+          <SolidColorBrush x:Key="Wms.WarningTintBrush" Color="#1FF59E0B" />
+          <SolidColorBrush x:Key="Wms.DangerBrush" Color="#EF4444" />
+          <SolidColorBrush x:Key="Wms.DangerTintBrush" Color="#1FEF4444" />
+          <SolidColorBrush x:Key="Wms.InfoBrush" Color="#3B82F6" />
+          <SolidColorBrush x:Key="Wms.InfoTintBrush" Color="#1F3B82F6" />
+          <SolidColorBrush x:Key="Wms.SidebarBrush" Color="#FBFBFE" />
+          <SolidColorBrush x:Key="Wms.SidebarHoverBrush" Color="#F0F0F7" />
+          <SolidColorBrush x:Key="Wms.SidebarActiveBrush" Color="#EEEAFF" />
+          <SolidColorBrush x:Key="Wms.SidebarTextBrush" Color="#334155" />
+          <SolidColorBrush x:Key="Wms.SidebarSectionBrush" Color="#8A94A6" />
+          <SolidColorBrush x:Key="Wms.SidebarBorderBrush" Color="#E9EAF0" />
           <SolidColorBrush x:Key="Wms.OverlayBrush" Color="#CCFFFFFF" />
-          <SolidColorBrush x:Key="Wms.SidebarBrush" Color="#0F172A" />
-          <SolidColorBrush x:Key="Wms.SidebarTextBrush" Color="#CBD5E1" />
-          <SolidColorBrush x:Key="Wms.SidebarSectionBrush" Color="#64748B" />
-          <SolidColorBrush x:Key="Wms.SidebarHoverBrush" Color="#1E293B" />
+          <BoxShadows x:Key="Wms.CardShadow">0 1 2 0 #0A0F172A, 0 4 12 0 #0A0F172A</BoxShadows>
+          <BoxShadows x:Key="Wms.DialogShadow">0 24 64 0 #330F172A</BoxShadows>
+          <BoxShadows x:Key="Wms.PopupShadow">0 8 24 0 #1A0F172A</BoxShadows>
+          <SolidColorBrush x:Key="ButtonBackground" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#F3F4F8" />
+          <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#E9EBF2" />
+          <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="#F3F4F8" />
+          <SolidColorBrush x:Key="ButtonBorderBrush" Color="#CFD4E0" />
+          <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#CFD4E0" />
+          <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="#CFD4E0" />
+          <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="#E6E8EF" />
+          <SolidColorBrush x:Key="ButtonForeground" Color="#0F172A" />
+          <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#0F172A" />
+          <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#0F172A" />
+          <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="#94A3B8" />
+          <SolidColorBrush x:Key="TextControlBackground" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="#F3F4F8" />
+          <SolidColorBrush x:Key="TextControlBorderBrush" Color="#CFD4E0" />
+          <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#B4BBCB" />
+          <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#7C5CFC" />
+          <SolidColorBrush x:Key="TextControlBorderBrushDisabled" Color="#E6E8EF" />
+          <SolidColorBrush x:Key="TextControlForeground" Color="#0F172A" />
+          <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#0F172A" />
+          <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#0F172A" />
+          <SolidColorBrush x:Key="TextControlForegroundDisabled" Color="#94A3B8" />
+          <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#94A3B8" />
+          <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#94A3B8" />
+          <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#A3ADC2" />
+          <SolidColorBrush x:Key="TextControlPlaceholderForegroundDisabled" Color="#B7C0CF" />
+          <Color x:Key="TextControlSelectionHighlightColor">#347C5CFC</Color>
+          <SolidColorBrush x:Key="ComboBoxBackground" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxBackgroundDisabled" Color="#F3F4F8" />
+          <SolidColorBrush x:Key="ComboBoxBackgroundUnfocused" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#CFD4E0" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#B4BBCB" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrushPressed" Color="#7C5CFC" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrushDisabled" Color="#E6E8EF" />
+          <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#E6E8EF" />
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="#F3F4F8" />
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed" Color="#E9EBF2" />
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="#EEEAFF" />
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="#E3DCFF" />
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed" Color="#E3DCFF" />
+          <SolidColorBrush x:Key="DataGridColumnHeaderBackgroundBrush" Color="#F9FAFC" />
+          <SolidColorBrush x:Key="DataGridColumnHeaderForegroundBrush" Color="#64748B" />
+          <SolidColorBrush x:Key="DataGridColumnHeaderHoveredBackgroundBrush" Color="#F3F4F8" />
+          <SolidColorBrush x:Key="DataGridColumnHeaderPressedBackgroundBrush" Color="#E9EBF2" />
+          <SolidColorBrush x:Key="DataGridRowBackgroundBrush" Color="#FFFFFF" />
+          <Color x:Key="DataGridRowHoveredBackgroundColor">#F7F8FB</Color>
+          <SolidColorBrush x:Key="DataGridRowSelectedBackgroundBrush" Color="#EEEAFF" />
+          <SolidColorBrush x:Key="DataGridRowSelectedHoveredBackgroundBrush" Color="#E3DCFF" />
+          <SolidColorBrush x:Key="DataGridRowSelectedUnfocusedBackgroundBrush" Color="#EEEAFF" />
+          <SolidColorBrush x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundBrush" Color="#E3DCFF" />
+          <SolidColorBrush x:Key="DataGridCellBackgroundBrush" Color="#00FFFFFF" />
+          <SolidColorBrush x:Key="DataGridGridLinesBrush" Color="#00FFFFFF" />
+          <SolidColorBrush x:Key="DataGridCellFocusVisualPrimaryBrush" Color="#7C5CFC" />
+          <SolidColorBrush x:Key="DataGridCellFocusVisualSecondaryBrush" Color="#00FFFFFF" />
         </ResourceDictionary>
 
+        <!-- ============================ 深色 ============================ -->
         <ResourceDictionary x:Key="Dark">
-          <SolidColorBrush x:Key="Wms.PageBrush" Color="#0B1220" />
-          <SolidColorBrush x:Key="Wms.SurfaceBrush" Color="#111827" />
-          <SolidColorBrush x:Key="Wms.BorderBrush" Color="#334155" />
-          <SolidColorBrush x:Key="Wms.TextBrush" Color="#F1F5F9" />
-          <SolidColorBrush x:Key="Wms.TextSecondaryBrush" Color="#94A3B8" />
-          <SolidColorBrush x:Key="Wms.AccentBrush" Color="#3B82F6" />
-          <SolidColorBrush x:Key="Wms.AccentHoverBrush" Color="#60A5FA" />
-          <SolidColorBrush x:Key="Wms.ErrorBgBrush" Color="#450A0A" />
-          <SolidColorBrush x:Key="Wms.ErrorTextBrush" Color="#FCA5A5" />
-          <SolidColorBrush x:Key="Wms.SuccessBgBrush" Color="#052E16" />
-          <SolidColorBrush x:Key="Wms.SuccessTextBrush" Color="#86EFAC" />
-          <SolidColorBrush x:Key="Wms.OverlayBrush" Color="#CC111827" />
-          <SolidColorBrush x:Key="Wms.SidebarBrush" Color="#0F172A" />
-          <SolidColorBrush x:Key="Wms.SidebarTextBrush" Color="#CBD5E1" />
-          <SolidColorBrush x:Key="Wms.SidebarSectionBrush" Color="#64748B" />
-          <SolidColorBrush x:Key="Wms.SidebarHoverBrush" Color="#1E293B" />
+          <SolidColorBrush x:Key="Wms.Brand" Color="#8F7BFF" />
+          <SolidColorBrush x:Key="Wms.BrandHover" Color="#A392FF" />
+          <SolidColorBrush x:Key="Wms.BrandPressed" Color="#7C68F0" />
+          <SolidColorBrush x:Key="Wms.OnBrand" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Wms.BrandTint" Color="#268F7BFF" />
+          <SolidColorBrush x:Key="Wms.BrandTintStrong" Color="#3D8F7BFF" />
+          <LinearGradientBrush x:Key="Wms.BrandGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#8B5CF6" Offset="0" />
+            <GradientStop Color="#6366F1" Offset="1" />
+          </LinearGradientBrush>
+          <LinearGradientBrush x:Key="Wms.BrandGradientHover" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#9D72FF" Offset="0" />
+            <GradientStop Color="#7A7DF5" Offset="1" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="Wms.PageBrush" Color="#0B1020" />
+          <SolidColorBrush x:Key="Wms.SurfaceBrush" Color="#121829" />
+          <SolidColorBrush x:Key="Wms.Surface2Brush" Color="#1B2237" />
+          <SolidColorBrush x:Key="Wms.Surface3Brush" Color="#263049" />
+          <SolidColorBrush x:Key="Wms.BorderBrush" Color="#273049" />
+          <SolidColorBrush x:Key="Wms.BorderStrongBrush" Color="#36415C" />
+          <SolidColorBrush x:Key="Wms.TextBrush" Color="#EEF2F8" />
+          <SolidColorBrush x:Key="Wms.Text2Brush" Color="#A3ADC2" />
+          <SolidColorBrush x:Key="Wms.Text3Brush" Color="#6B7690" />
+          <SolidColorBrush x:Key="Wms.SuccessBrush" Color="#34D399" />
+          <SolidColorBrush x:Key="Wms.SuccessTintBrush" Color="#2634D399" />
+          <SolidColorBrush x:Key="Wms.WarningBrush" Color="#FBBF24" />
+          <SolidColorBrush x:Key="Wms.WarningTintBrush" Color="#26FBBF24" />
+          <SolidColorBrush x:Key="Wms.DangerBrush" Color="#F87171" />
+          <SolidColorBrush x:Key="Wms.DangerTintBrush" Color="#26F87171" />
+          <SolidColorBrush x:Key="Wms.InfoBrush" Color="#60A5FA" />
+          <SolidColorBrush x:Key="Wms.InfoTintBrush" Color="#2660A5FA" />
+          <SolidColorBrush x:Key="Wms.SidebarBrush" Color="#0E1426" />
+          <SolidColorBrush x:Key="Wms.SidebarHoverBrush" Color="#1A2138" />
+          <SolidColorBrush x:Key="Wms.SidebarActiveBrush" Color="#2A2852" />
+          <SolidColorBrush x:Key="Wms.SidebarTextBrush" Color="#C9D2E3" />
+          <SolidColorBrush x:Key="Wms.SidebarSectionBrush" Color="#6B7690" />
+          <SolidColorBrush x:Key="Wms.SidebarBorderBrush" Color="#1E2740" />
+          <SolidColorBrush x:Key="Wms.OverlayBrush" Color="#CC121829" />
+          <BoxShadows x:Key="Wms.CardShadow">0 0 0 0 #00000000</BoxShadows>
+          <BoxShadows x:Key="Wms.DialogShadow">0 24 64 0 #66000000</BoxShadows>
+          <BoxShadows x:Key="Wms.PopupShadow">0 8 24 0 #66000000</BoxShadows>
+          <SolidColorBrush x:Key="ButtonBackground" Color="#1B2237" />
+          <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#263049" />
+          <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#303C59" />
+          <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="#1B2237" />
+          <SolidColorBrush x:Key="ButtonBorderBrush" Color="#36415C" />
+          <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#44506D" />
+          <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="#44506D" />
+          <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="#273049" />
+          <SolidColorBrush x:Key="ButtonForeground" Color="#EEF2F8" />
+          <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#EEF2F8" />
+          <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#EEF2F8" />
+          <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="#6B7690" />
+          <SolidColorBrush x:Key="TextControlBackground" Color="#121829" />
+          <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#121829" />
+          <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#121829" />
+          <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="#1B2237" />
+          <SolidColorBrush x:Key="TextControlBorderBrush" Color="#36415C" />
+          <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#44506D" />
+          <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#8F7BFF" />
+          <SolidColorBrush x:Key="TextControlBorderBrushDisabled" Color="#273049" />
+          <SolidColorBrush x:Key="TextControlForeground" Color="#EEF2F8" />
+          <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#EEF2F8" />
+          <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#EEF2F8" />
+          <SolidColorBrush x:Key="TextControlForegroundDisabled" Color="#6B7690" />
+          <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#6B7690" />
+          <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#6B7690" />
+          <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#5B6680" />
+          <SolidColorBrush x:Key="TextControlPlaceholderForegroundDisabled" Color="#4A5568" />
+          <Color x:Key="TextControlSelectionHighlightColor">#3D8F7BFF</Color>
+          <SolidColorBrush x:Key="ComboBoxBackground" Color="#121829" />
+          <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#121829" />
+          <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="#121829" />
+          <SolidColorBrush x:Key="ComboBoxBackgroundDisabled" Color="#1B2237" />
+          <SolidColorBrush x:Key="ComboBoxBackgroundUnfocused" Color="#121829" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#36415C" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#44506D" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrushPressed" Color="#8F7BFF" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrushDisabled" Color="#273049" />
+          <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#121829" />
+          <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#273049" />
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="#1B2237" />
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed" Color="#263049" />
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="#2A2852" />
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="#35326A" />
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed" Color="#35326A" />
+          <SolidColorBrush x:Key="DataGridColumnHeaderBackgroundBrush" Color="#161D30" />
+          <SolidColorBrush x:Key="DataGridColumnHeaderForegroundBrush" Color="#A3ADC2" />
+          <SolidColorBrush x:Key="DataGridColumnHeaderHoveredBackgroundBrush" Color="#1B2237" />
+          <SolidColorBrush x:Key="DataGridColumnHeaderPressedBackgroundBrush" Color="#263049" />
+          <SolidColorBrush x:Key="DataGridRowBackgroundBrush" Color="#121829" />
+          <Color x:Key="DataGridRowHoveredBackgroundColor">#1A2138</Color>
+          <SolidColorBrush x:Key="DataGridRowSelectedBackgroundBrush" Color="#2A2852" />
+          <SolidColorBrush x:Key="DataGridRowSelectedHoveredBackgroundBrush" Color="#35326A" />
+          <SolidColorBrush x:Key="DataGridRowSelectedUnfocusedBackgroundBrush" Color="#2A2852" />
+          <SolidColorBrush x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundBrush" Color="#35326A" />
+          <SolidColorBrush x:Key="DataGridCellBackgroundBrush" Color="#00FFFFFF" />
+          <SolidColorBrush x:Key="DataGridGridLinesBrush" Color="#00FFFFFF" />
+          <SolidColorBrush x:Key="DataGridCellFocusVisualPrimaryBrush" Color="#8F7BFF" />
+          <SolidColorBrush x:Key="DataGridCellFocusVisualSecondaryBrush" Color="#00FFFFFF" />
         </ResourceDictionary>
 
       </ResourceDictionary.ThemeDictionaries>
+
+      <!-- 与主题无关的尺寸令牌 -->
+      <x:Double x:Key="TextControlThemeMinHeight">36</x:Double>
+      <Thickness x:Key="TextControlThemePadding">12,5</Thickness>
+      <Thickness x:Key="TextControlBorderThemeThickness">1</Thickness>
+      <Thickness x:Key="TextControlBorderThemeThicknessFocused">1</Thickness>
     </ResourceDictionary>
   </Styles.Resources>
 
-  <!-- 侧栏菜单项：扁平、左对齐、圆角悬停 -->
-  <Style Selector="Button.menuItem">
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="Foreground" Value="{DynamicResource Wms.SidebarTextBrush}" />
-    <Setter Property="HorizontalAlignment" Value="Stretch" />
-    <Setter Property="HorizontalContentAlignment" Value="Left" />
-    <Setter Property="Padding" Value="12,9" />
+  <!-- ============================ 全局字体 ============================ -->
+  <Style Selector="Window">
+    <Setter Property="FontFamily" Value="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Hiragino Sans GB, sans-serif" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.TextBrush}" />
+    <Setter Property="Background" Value="{DynamicResource Wms.PageBrush}" />
+  </Style>
+
+  <!-- ============================ 按钮 ============================ -->
+  <!-- 默认 = 次级（描边）；primary 主操作；ghost 幽灵；danger 危险；small / large 尺寸 -->
+  <Style Selector="Button">
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="MinHeight" Value="34" />
+    <Setter Property="Padding" Value="14,0" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button > controls|Icon">
+    <Setter Property="Margin" Value="0,0,6,0" />
+  </Style>
+  <Style Selector="Button.small">
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="Padding" Value="10,0" />
+    <Setter Property="FontSize" Value="12" />
     <Setter Property="CornerRadius" Value="6" />
-    <Setter Property="MinHeight" Value="38" />
+  </Style>
+  <Style Selector="Button.large">
+    <Setter Property="MinHeight" Value="40" />
     <Setter Property="FontSize" Value="14" />
   </Style>
-  <Style Selector="Button.menuItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource Wms.SidebarHoverBrush}" />
-    <Setter Property="Foreground" Value="#FFFFFF" />
+  <Style Selector="Button.iconOnly">
+    <Setter Property="MinWidth" Value="34" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Width" Value="34" />
   </Style>
-  <Style Selector="Button.menuItem:pressed /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource Wms.SidebarHoverBrush}" />
+  <Style Selector="Button.iconOnly > controls|Icon">
+    <Setter Property="Margin" Value="0" />
   </Style>
 
-  <Style Selector="TextBlock.sectionHeader">
-    <Setter Property="Foreground" Value="{DynamicResource Wms.SidebarSectionBrush}" />
-    <Setter Property="FontSize" Value="12" />
+  <Style Selector="Button.primary">
+    <Setter Property="Background" Value="{DynamicResource Wms.BrandGradient}" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.OnBrand}" />
+    <Setter Property="BorderThickness" Value="0" />
     <Setter Property="FontWeight" Value="SemiBold" />
-    <Setter Property="Margin" Value="12,14,0,4" />
+  </Style>
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Wms.BrandGradientHover}" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.OnBrand}" />
+  </Style>
+  <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Wms.BrandPressed}" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.OnBrand}" />
+  </Style>
+  <Style Selector="Button.primary > controls|Icon">
+    <Setter Property="Foreground" Value="{DynamicResource Wms.OnBrand}" />
   </Style>
 
-  <!-- 顶栏图标按钮（汉堡菜单） -->
+  <Style Selector="Button.ghost">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.Text2Brush}" />
+  </Style>
+  <Style Selector="Button.ghost:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Wms.Surface2Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.TextBrush}" />
+  </Style>
+  <Style Selector="Button.ghost:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Wms.Surface3Brush}" />
+  </Style>
+
+  <Style Selector="Button.danger">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.DangerBrush}" />
+  </Style>
+  <Style Selector="Button.danger:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Wms.DangerTintBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.DangerBrush}" />
+  </Style>
+  <Style Selector="Button.danger:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Wms.DangerTintBrush}" />
+  </Style>
+
+  <!-- 禁用态：所有变体统一为浅灰面 + 弱文字 -->
+  <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Wms.Surface2Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.Text3Brush}" />
+  </Style>
+
+  <!-- 图标按钮（汉堡 / 快捷操作） -->
   <Style Selector="Button.iconButton">
     <Setter Property="Background" Value="Transparent" />
-    <Setter Property="Padding" Value="10" />
-    <Setter Property="CornerRadius" Value="6" />
-    <Setter Property="MinWidth" Value="40" />
-    <Setter Property="MinHeight" Value="40" />
-    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Width" Value="36" />
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.Text2Brush}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.iconButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Wms.Surface2Brush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.TextBrush}" />
+  </Style>
+
+  <!-- ============================ 输入控件 ============================ -->
+  <Style Selector="TextBox">
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBox.search">
+    <Setter Property="Padding" Value="34,5,12,5" />
+  </Style>
+  <Style Selector="ComboBox">
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+  <Style Selector="DatePicker">
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+
+  <!-- ============================ 表格 ============================ -->
+  <Style Selector="DataGrid">
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="RowHeight" Value="40" />
+    <Setter Property="ColumnHeaderHeight" Value="38" />
+    <Setter Property="HeadersVisibility" Value="Column" />
+    <Setter Property="GridLinesVisibility" Value="None" />
+  </Style>
+  <Style Selector="DataGridColumnHeader">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Padding" Value="12,0" />
+  </Style>
+  <Style Selector="DataGridCell">
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+  <!-- 表格内的内联输入：无边框，悬停 / 聚焦才显示边框 -->
+  <Style Selector="TextBox.inline">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="Padding" Value="8,2" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+
+  <!-- ============================ 卡片与布局 ============================ -->
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{DynamicResource Wms.SurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Wms.BorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="20" />
+    <Setter Property="BoxShadow" Value="{DynamicResource Wms.CardShadow}" />
+  </Style>
+  <Style Selector="Border.toolbar">
+    <Setter Property="Background" Value="{DynamicResource Wms.SurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Wms.BorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="12,14" />
+    <Setter Property="BoxShadow" Value="{DynamicResource Wms.CardShadow}" />
+  </Style>
+  <Style Selector="Border.tableCard">
+    <Setter Property="Background" Value="{DynamicResource Wms.SurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Wms.BorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="BoxShadow" Value="{DynamicResource Wms.CardShadow}" />
+  </Style>
+  <Style Selector="Border.statusBar">
+    <Setter Property="Padding" Value="4,8" />
   </Style>
   <Style Selector="Border.topBar">
     <Setter Property="Background" Value="{DynamicResource Wms.SurfaceBrush}" />
@@ -110,111 +532,164 @@
     <Setter Property="Padding" Value="12,8" />
     <Setter Property="MinHeight" Value="56" />
   </Style>
-
-  <!-- 内容卡片 -->
-  <Style Selector="Border.card">
-    <Setter Property="Background" Value="{DynamicResource Wms.SurfaceBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource Wms.BorderBrush}" />
-    <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="10" />
-    <Setter Property="Padding" Value="20" />
+  <Style Selector="Border.divider">
+    <Setter Property="Height" Value="1" />
+    <Setter Property="Background" Value="{DynamicResource Wms.BorderBrush}" />
+    <Setter Property="Margin" Value="0,8" />
   </Style>
 
+  <!-- ============================ 文字层级 ============================ -->
   <Style Selector="TextBlock.pageTitle">
     <Setter Property="FontSize" Value="18" />
     <Setter Property="FontWeight" Value="SemiBold" />
     <Setter Property="Foreground" Value="{DynamicResource Wms.TextBrush}" />
   </Style>
-
+  <Style Selector="TextBlock.headline">
+    <Setter Property="FontSize" Value="24" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.TextBrush}" />
+  </Style>
+  <Style Selector="TextBlock.sectionTitle">
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.TextBrush}" />
+  </Style>
   <Style Selector="TextBlock.secondary">
-    <Setter Property="Foreground" Value="{DynamicResource Wms.TextSecondaryBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.Text2Brush}" />
     <Setter Property="FontSize" Value="13" />
   </Style>
-
-  <!-- 强调色按钮（登录等主操作） -->
-  <Style Selector="Button.accent">
-    <Setter Property="Background" Value="{DynamicResource Wms.AccentBrush}" />
-    <Setter Property="Foreground" Value="#FFFFFF" />
-    <Setter Property="FontWeight" Value="SemiBold" />
-    <Setter Property="CornerRadius" Value="6" />
+  <Style Selector="TextBlock.caption">
+    <Setter Property="Foreground" Value="{DynamicResource Wms.Text3Brush}" />
+    <Setter Property="FontSize" Value="12" />
   </Style>
-  <Style Selector="Button.accent:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource Wms.AccentHoverBrush}" />
-    <Setter Property="Foreground" Value="#FFFFFF" />
+  <Style Selector="TextBlock.num">
+    <Setter Property="FontFamily" Value="JetBrains Mono, SF Mono, Menlo, Consolas, monospace" />
+    <Setter Property="FontSize" Value="12.5" />
   </Style>
-  <Style Selector="Button.accent:pressed /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource Wms.AccentHoverBrush}" />
-    <Setter Property="Foreground" Value="#FFFFFF" />
-  </Style>
-
-  <!-- 文字链接风格按钮 -->
-  <Style Selector="Button.link">
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="Foreground" Value="{DynamicResource Wms.TextSecondaryBrush}" />
-    <Setter Property="Padding" Value="8,2" />
-    <Setter Property="CornerRadius" Value="4" />
-  </Style>
-
-  <!-- 登录卡片与提示横幅 -->
-  <Style Selector="Border.loginCard">
-    <Setter Property="Background" Value="{DynamicResource Wms.SurfaceBrush}" />
-    <Setter Property="CornerRadius" Value="14" />
-    <Setter Property="BoxShadow" Value="0 24 64 0 #66000000" />
-  </Style>
-  <Style Selector="Border.errorBanner">
-    <Setter Property="Background" Value="{DynamicResource Wms.ErrorBgBrush}" />
-    <Setter Property="CornerRadius" Value="6" />
-    <Setter Property="Padding" Value="10,8" />
-  </Style>
-  <Style Selector="Border.errorBanner > TextBlock">
-    <Setter Property="Foreground" Value="{DynamicResource Wms.ErrorTextBrush}" />
-    <Setter Property="TextWrapping" Value="Wrap" />
-  </Style>
-  <Style Selector="Border.successBanner">
-    <Setter Property="Background" Value="{DynamicResource Wms.SuccessBgBrush}" />
-    <Setter Property="CornerRadius" Value="6" />
-    <Setter Property="Padding" Value="10,8" />
-  </Style>
-  <Style Selector="Border.successBanner > TextBlock">
-    <Setter Property="Foreground" Value="{DynamicResource Wms.SuccessTextBrush}" />
-    <Setter Property="TextWrapping" Value="Wrap" />
-  </Style>
-
-  <!-- 表单标签 -->
   <Style Selector="TextBlock.formLabel">
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="FontSize" Value="13" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.Text2Brush}" />
   </Style>
 
-  <!-- 列表页工具栏与状态栏 -->
-  <Style Selector="Border.toolbar">
+  <!-- ============================ 徽标 ============================ -->
+  <Style Selector="Border.badge">
+    <Setter Property="Padding" Value="8,2" />
+    <Setter Property="CornerRadius" Value="999" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <Style Selector="Border.badge > TextBlock">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Border.badge.neutral">
+    <Setter Property="Background" Value="{DynamicResource Wms.Surface3Brush}" />
+  </Style>
+  <Style Selector="Border.badge.neutral > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Wms.Text2Brush}" />
+  </Style>
+  <Style Selector="Border.badge.success">
+    <Setter Property="Background" Value="{DynamicResource Wms.SuccessTintBrush}" />
+  </Style>
+  <Style Selector="Border.badge.success > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Wms.SuccessBrush}" />
+  </Style>
+  <Style Selector="Border.badge.warning">
+    <Setter Property="Background" Value="{DynamicResource Wms.WarningTintBrush}" />
+  </Style>
+  <Style Selector="Border.badge.warning > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Wms.WarningBrush}" />
+  </Style>
+  <Style Selector="Border.badge.danger">
+    <Setter Property="Background" Value="{DynamicResource Wms.DangerTintBrush}" />
+  </Style>
+  <Style Selector="Border.badge.danger > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Wms.DangerBrush}" />
+  </Style>
+  <Style Selector="Border.badge.info">
+    <Setter Property="Background" Value="{DynamicResource Wms.InfoTintBrush}" />
+  </Style>
+  <Style Selector="Border.badge.info > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Wms.InfoBrush}" />
+  </Style>
+  <Style Selector="Border.badge.brand">
+    <Setter Property="Background" Value="{DynamicResource Wms.BrandTintBrush}" />
+  </Style>
+  <Style Selector="Border.badge.brand > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Wms.Brand}" />
+  </Style>
+
+  <!-- ============================ 登录卡片与提示横幅 ============================ -->
+  <Style Selector="Border.loginCard">
     <Setter Property="Background" Value="{DynamicResource Wms.SurfaceBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource Wms.BorderBrush}" />
-    <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="10" />
-    <Setter Property="Padding" Value="14,12" />
+    <Setter Property="CornerRadius" Value="16" />
+    <Setter Property="Padding" Value="36,32" />
+    <Setter Property="BoxShadow" Value="{DynamicResource Wms.DialogShadow}" />
   </Style>
-  <Style Selector="Border.statusBar">
-    <Setter Property="Padding" Value="6,8" />
+  <Style Selector="Border.errorBanner">
+    <Setter Property="Background" Value="{DynamicResource Wms.DangerTintBrush}" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="10,8" />
   </Style>
-  <Style Selector="TextBox.search">
-    <Setter Property="MinWidth" Value="220" />
-    <Setter Property="MinHeight" Value="34" />
+  <Style Selector="Border.errorBanner > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Wms.DangerBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="Border.successBanner">
+    <Setter Property="Background" Value="{DynamicResource Wms.SuccessTintBrush}" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="10,8" />
+  </Style>
+  <Style Selector="Border.successBanner > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Wms.SuccessBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+
+  <!-- ============================ 过渡别名（旧页面仍引用，壳与登录重做后移除） ============================ -->
+  <Style Selector="Button.accent">
+    <Setter Property="Background" Value="{DynamicResource Wms.BrandGradient}" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.OnBrand}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Button.accent:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Wms.BrandGradientHover}" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.OnBrand}" />
+  </Style>
+  <Style Selector="Button.accent:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Wms.BrandPressed}" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.OnBrand}" />
   </Style>
   <Style Selector="Button.toolbar">
-    <Setter Property="MinHeight" Value="34" />
+    <Setter Property="MinHeight" Value="36" />
     <Setter Property="Padding" Value="14,0" />
   </Style>
-  <Style Selector="Border.tableCard">
-    <Setter Property="Background" Value="{DynamicResource Wms.SurfaceBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource Wms.BorderBrush}" />
-    <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="10" />
-    <Setter Property="Padding" Value="8" />
-  </Style>
-  <Style Selector="DataGrid">
-    <Setter Property="BorderThickness" Value="0" />
+  <Style Selector="Button.link">
     <Setter Property="Background" Value="Transparent" />
-    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.Text2Brush}" />
+    <Setter Property="Padding" Value="8,2" />
+    <Setter Property="CornerRadius" Value="4" />
+  </Style>
+  <Style Selector="Button.menuItem">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.SidebarTextBrush}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Padding" Value="12,9" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="MinHeight" Value="38" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="Button.menuItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Wms.SidebarHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.SidebarTextBrush}" />
+  </Style>
+  <Style Selector="TextBlock.sectionHeader">
+    <Setter Property="Foreground" Value="{DynamicResource Wms.SidebarSectionBrush}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Margin" Value="12,14,0,4" />
   </Style>
 </Styles>
