@@ -101,6 +101,11 @@ public abstract partial class ListViewModelBase<TRow> : ViewModelBase, IPageActi
     protected async Task DeleteAsync()
     {
         if (Selected is not { } row) return;
+        if (DeleteBlockReason(row) is { } reason)
+        {
+            await Dialogs.WarnAsync(reason);
+            return;
+        }
         if (!await Dialogs.ConfirmAsync(DeleteConfirmText(row), "删除确认")) return;
         try
         {
@@ -118,4 +123,7 @@ public abstract partial class ListViewModelBase<TRow> : ViewModelBase, IPageActi
     protected abstract Task DeleteCoreAsync(TRow row);
 
     protected abstract string DeleteConfirmText(TRow row);
+
+    /// <summary>删除前置拦截（如系统管理员不可删）；返回非空文案则提示并中止。</summary>
+    protected virtual string? DeleteBlockReason(TRow row) => null;
 }

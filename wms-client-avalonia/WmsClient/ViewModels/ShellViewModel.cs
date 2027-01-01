@@ -67,6 +67,9 @@ public sealed partial class ShellViewModel : ViewModelBase
             MenuItemViewModel.Item("进仓录入", () => OpenPanel<StockInViewModel>(), "menu.stock.in"),
             MenuItemViewModel.Item("出仓录入", () => OpenPanel<StockOutViewModel>(), "menu.stock.out"),
             MenuItemViewModel.Item("单据查询", () => OpenPanel<StockOrderQueryViewModel>(), "menu.stock.query"),
+            MenuItemViewModel.Section("系统管理"),
+            MenuItemViewModel.Item("用户管理", () => OpenPanel<UserManageViewModel>(), "menu.auth.user"),
+            MenuItemViewModel.Item("用户授权", () => OpenPanel<UserGrantViewModel>(), "menu.auth.grant"),
         ];
     }
 

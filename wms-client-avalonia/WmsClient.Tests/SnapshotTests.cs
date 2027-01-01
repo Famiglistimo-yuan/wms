@@ -136,6 +136,41 @@ public class SnapshotTests
     }
 
     [Fact]
+    public void Render_UserGrant_WithMatrix()
+    {
+        Headless.Run(() =>
+        {
+            var provider = NewProvider();
+            provider.GetRequiredService<SessionService>().Set(new Contracts.LoginResponse
+            {
+                Token = "snapshot-token", Username = "admin", RealName = "管理员", Permissions = ["menu.auth.grant"],
+            });
+            var vm = provider.GetRequiredService<UserGrantViewModel>();
+            foreach (var u in new[]
+                     {
+                         new Contracts.UserVO { Id = 1, Username = "admin", PersonCode = "P001", RealName = "管理员", Status = 1 },
+                         new Contracts.UserVO { Id = 2, Username = "zhangsan", PersonCode = "P002", RealName = "张三", Status = 1 },
+                     })
+                vm.Users.Add(u);
+            vm.SelectedUser = null;
+            vm.Permissions.Clear();
+            foreach (var p in new[]
+                     {
+                         new Contracts.PermissionVO { Id = 10, PermCode = "menu.person.view", PermName = "人员档案查看" },
+                         new Contracts.PermissionVO { Id = 11, PermCode = "menu.person.add", PermName = "人员档案新增" },
+                         new Contracts.PermissionVO { Id = 20, PermCode = "menu.stock.in", PermName = "进仓录入" },
+                         new Contracts.PermissionVO { Id = 30, PermCode = "menu.auth.grant", PermName = "用户授权" },
+                     })
+                vm.Permissions.Add(new PermissionAssignItem(p) { Choice = p.Id is 10 or 20 ? PermissionAssignItem.Allow : PermissionAssignItem.Deny });
+            vm.Permissions[3].IsLocked = true;
+            vm.IsEditing = true;
+            vm.CanSave = true;
+            vm.StatusMessage = "正在编辑「zhangsan（张三）」的直接授权";
+            Snap(new UserGrantView { DataContext = vm }, 1000, 680, "09-user-grant.png");
+        });
+    }
+
+    [Fact]
     public void Render_OrderDetailDialog()
     {
         Headless.Run(() =>

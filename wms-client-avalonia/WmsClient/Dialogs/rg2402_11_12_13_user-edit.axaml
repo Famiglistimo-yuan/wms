@@ -1,0 +1,38 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:WmsClient.ViewModels"
+        xmlns:contracts="using:WmsClient.Contracts"
+        x:Class="WmsClient.Dialogs.UserEditDialog"
+        x:DataType="vm:UserEditViewModel"
+        Title="{Binding Title}" Icon="/Assets/wms.png"
+        Width="440" SizeToContent="Height" CanResize="False" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="24" Spacing="12">
+    <Border Classes="errorBanner" IsVisible="{Binding HasError}">
+      <TextBlock Text="{Binding Error}" />
+    </Border>
+
+    <Grid ColumnDefinitions="84,*" RowDefinitions="Auto,Auto,Auto">
+      <TextBlock Grid.Row="0" Grid.Column="0" Text="用户名*" Classes="formLabel" />
+      <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Username}" PlaceholderText="字母开头，4-30 位字母/数字/下划线" MinHeight="34" />
+
+      <TextBlock Grid.Row="1" Grid.Column="0" Text="关联人员*" Classes="formLabel" Margin="0,8,0,0" />
+      <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding PersonOptions}" SelectedItem="{Binding SelectedPerson}"
+                HorizontalAlignment="Stretch" MinHeight="34" Margin="0,8,0,0" PlaceholderText="选择关联人员" IsEnabled="{Binding !LoadingOptions}">
+        <ComboBox.ItemTemplate>
+          <DataTemplate x:DataType="contracts:PersonOptionVO">
+            <TextBlock Text="{Binding Label}" />
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+
+      <TextBlock Grid.Row="2" Grid.Column="0" Text="初始口令*" Classes="formLabel" Margin="0,8,0,0" />
+      <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Password}" PasswordChar="●" PlaceholderText="6-20 位字母/数字" MinHeight="34" Margin="0,8,0,0" />
+    </Grid>
+
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Margin="0,8,0,0">
+      <Button Content="取消" IsCancel="True" MinWidth="76" HorizontalContentAlignment="Center" />
+      <Button Content="保存" Classes="accent" Command="{Binding SaveCommand}" IsDefault="True" MinWidth="76" HorizontalContentAlignment="Center" />
+    </StackPanel>
+  </StackPanel>
+</Window>

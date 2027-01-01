@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WmsClient.ViewModels"
+             xmlns:controls="using:WmsClient.Controls"
+             x:Class="WmsClient.Views.UserManageView"
+             x:DataType="vm:UserManageViewModel">
+  <DockPanel Margin="16">
+    <Border DockPanel.Dock="Top" Classes="toolbar">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <TextBlock Text="关键字：" Classes="formLabel" Foreground="{DynamicResource Wms.TextBrush}" />
+        <TextBox Classes="search" Text="{Binding Keyword}" PlaceholderText="用户名 / 人员编号 / 姓名" />
+        <Button Classes="toolbar" Content="查询 / 刷新" Command="{Binding LoadCommand}" IsDefault="True" />
+        <Border Width="8" />
+        <Button Classes="toolbar" Content="新增用户" Command="{Binding CreateCommand}" />
+        <Button Classes="toolbar" Content="启用 / 停用" Command="{Binding ToggleStatusCommand}" />
+        <Button Classes="toolbar" Content="修改口令" Command="{Binding ChangePasswordCommand}" />
+        <Button Classes="toolbar" Content="删除" Command="{Binding DeleteCommand}" />
+      </StackPanel>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Classes="statusBar">
+      <TextBlock Text="{Binding StatusMessage}" Classes="secondary" />
+    </Border>
+
+    <Border Classes="tableCard">
+      <Panel>
+        <DataGrid x:DataType="vm:UserManageViewModel"
+                  ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}"
+                  IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column"
+                  CanUserReorderColumns="False">
+          <DataGrid.Columns>
+            <DataGridTextColumn x:DataType="vm:UserRow" Header="ID" Binding="{Binding Id}" Width="60" />
+            <DataGridTextColumn x:DataType="vm:UserRow" Header="用户名" Binding="{Binding Username}" Width="160" />
+            <DataGridTextColumn x:DataType="vm:UserRow" Header="人员编号" Binding="{Binding PersonCode}" Width="120" />
+            <DataGridTextColumn x:DataType="vm:UserRow" Header="真实姓名" Binding="{Binding RealName}" Width="140" />
+            <DataGridTextColumn x:DataType="vm:UserRow" Header="状态" Binding="{Binding StatusText}" Width="100" />
+          </DataGrid.Columns>
+        </DataGrid>
+        <controls:ListStateOverlay State="{Binding State}" Message="{Binding Placeholder}" />
+      </Panel>
+    </Border>
+  </DockPanel>
+</UserControl>
