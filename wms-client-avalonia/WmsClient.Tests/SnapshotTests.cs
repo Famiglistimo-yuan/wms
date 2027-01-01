@@ -64,6 +64,52 @@ public class SnapshotTests
         });
     }
 
+    [Fact]
+    public void Render_PersonManage_WithRows()
+    {
+        Headless.Run(() =>
+        {
+            var provider = NewProvider();
+            var vm = provider.GetRequiredService<PersonManageViewModel>();
+            vm.Rows =
+            [
+                new(new Contracts.PersonVO { Id = 1, PersonCode = "P001", Name = "张三", Gender = "男", BirthDate = "1990-01-15", IdCard = "110101199001151234", Phone = "13800000000", Hometown = "广东广州", Address = "天河区某路 1 号", Remark = "" }),
+                new(new Contracts.PersonVO { Id = 2, PersonCode = "P002", Name = "李四", Gender = "女", BirthDate = "1985-07-08", IdCard = "110101198507084326", Phone = "13900000000", Hometown = "湖南长沙", Address = "岳麓区某路 2 号", Remark = "仓管员" }),
+                new(new Contracts.PersonVO { Id = 3, PersonCode = "P003", Name = "王五", Gender = "男", BirthDate = null, IdCard = "", Phone = "", Hometown = "", Address = "", Remark = "" }),
+            ];
+            vm.StatusMessage = "共 3 条";
+            Snap(new PersonManageView { DataContext = vm }, 1000, 680, "04-person-manage.png");
+        });
+    }
+
+    [Fact]
+    public void Render_PersonEditDialog()
+    {
+        Headless.Run(() =>
+        {
+            var provider = NewProvider();
+            var vm = provider.GetRequiredService<PersonEditViewModel>();
+            vm.Init(new Contracts.PersonVO { Id = 1, PersonCode = "P001", Name = "张三", Gender = "男", BirthDate = "1990-01-15", IdCard = "110101199001151234", Phone = "13800000000", Hometown = "广东广州", Address = "天河区某路 1 号" });
+            var dialog = new Dialogs.PersonEditDialog { DataContext = vm };
+            dialog.Show();
+            Save(dialog.CaptureRenderedFrame(), "05-person-edit.png");
+            dialog.Close();
+        });
+    }
+
+    [Fact]
+    public void Render_MaterialManage_EmptyState()
+    {
+        Headless.Run(() =>
+        {
+            var provider = NewProvider();
+            var vm = provider.GetRequiredService<MaterialManageViewModel>();
+            vm.State = ListState.Empty;
+            vm.Keyword = "螺丝";
+            Snap(new MaterialManageView { DataContext = vm }, 1000, 680, "06-material-empty.png");
+        });
+    }
+
     private static IServiceProvider NewProvider()
     {
         var dir = Path.Combine(Path.GetTempPath(), "wms-tests-" + Guid.NewGuid().ToString("N"));

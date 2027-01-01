@@ -55,8 +55,24 @@ public sealed partial class ShellViewModel : ViewModelBase
 
     private ObservableCollection<MenuItemViewModel> BuildMenu()
     {
-        // 各子系统面板随对应里程碑加入
-        return [MenuItemViewModel.Item("首页", ShowHome)];
+        return
+        [
+            MenuItemViewModel.Item("首页", ShowHome),
+            MenuItemViewModel.Section("档案管理"),
+            MenuItemViewModel.Item("人员档案管理",
+                () => OpenPanel<PersonManageViewModel>(), "menu.person.view", "menu.person.add", "menu.person.edit", "menu.person.delete"),
+            MenuItemViewModel.Item("物料档案管理",
+                () => OpenPanel<MaterialManageViewModel>(), "menu.material.view", "menu.material.add", "menu.material.edit", "menu.material.delete"),
+        ];
+    }
+
+    /// <summary>切换到子程序面板：每次新建 VM，并让需要数据的页面立即加载（ADR-007 统一导航入口）。</summary>
+    private void OpenPanel<TPanel>() where TPanel : ViewModelBase
+    {
+        var page = _provider.GetRequiredService<TPanel>();
+        CurrentPage = page;
+        if (page is IPageActivatable activatable)
+            _ = activatable.ActivateAsync();
     }
 
     /// <summary>FR-4-4：无权限码的条目恒可见；有的任一命中即可见。</summary>

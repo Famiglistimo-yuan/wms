@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WmsClient.ViewModels"
+             xmlns:controls="using:WmsClient.Controls"
+             x:Class="WmsClient.Views.MaterialManageView"
+             x:DataType="vm:MaterialManageViewModel">
+  <DockPanel Margin="16">
+    <Border DockPanel.Dock="Top" Classes="toolbar">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <TextBlock Text="关键字：" Classes="formLabel" Foreground="{DynamicResource Wms.TextBrush}" />
+        <TextBox Classes="search" Text="{Binding Keyword}" PlaceholderText="匹配物料代码 / 名称 / 规格" />
+        <Button Classes="toolbar" Content="查询 / 刷新" Command="{Binding LoadCommand}" IsDefault="True" />
+        <Border Width="8" />
+        <Button Classes="toolbar" Content="新增" Command="{Binding CreateCommand}" />
+        <Button Classes="toolbar" Content="修改" Command="{Binding EditCommand}" />
+        <Button Classes="toolbar" Content="删除" Command="{Binding DeleteCommand}" />
+      </StackPanel>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Classes="statusBar">
+      <TextBlock Text="{Binding StatusMessage}" Classes="secondary" />
+    </Border>
+
+    <Border Classes="tableCard">
+      <Panel>
+        <DataGrid x:DataType="vm:MaterialManageViewModel"
+                  ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}"
+                  IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column"
+                  CanUserReorderColumns="False"
+                  DoubleTapped="OnDoubleTapped">
+          <DataGrid.Columns>
+            <DataGridTextColumn x:DataType="vm:MaterialRow" Header="ID" Binding="{Binding Id}" Width="60" />
+            <DataGridTextColumn x:DataType="vm:MaterialRow" Header="物料代码" Binding="{Binding MaterialCode}" Width="130" />
+            <DataGridTextColumn x:DataType="vm:MaterialRow" Header="名称" Binding="{Binding Name}" Width="160" />
+            <DataGridTextColumn x:DataType="vm:MaterialRow" Header="规格型号" Binding="{Binding Spec}" Width="160" />
+            <DataGridTextColumn x:DataType="vm:MaterialRow" Header="单位" Binding="{Binding Unit}" Width="80" />
+            <DataGridTextColumn x:DataType="vm:MaterialRow" Header="库存" Binding="{Binding Stock}" Width="100" />
+            <DataGridTextColumn x:DataType="vm:MaterialRow" Header="备注" Binding="{Binding Remark}" Width="*" />
+          </DataGrid.Columns>
+        </DataGrid>
+        <controls:ListStateOverlay State="{Binding State}" Message="{Binding Placeholder}" />
+      </Panel>
+    </Border>
+  </DockPanel>
+</UserControl>

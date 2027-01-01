@@ -20,5 +20,9 @@ public static class AppServices
         .AddSingleton<ShellViewModel>()
         .AddTransient<LoginViewModel>()
         .AddTransient<HomeViewModel>()
-        .AddTransient<MoreViewModel>();
+        .AddTransient<MoreViewModel>()
+        .AddTransient<PersonManageViewModel>()
+        .AddTransient<PersonEditViewModel>()
+        .AddTransient<MaterialManageViewModel>()
+        .AddTransient<MaterialEditViewModel>();
 }

@@ -1,0 +1,47 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WmsClient.ViewModels"
+             xmlns:controls="using:WmsClient.Controls"
+             x:Class="WmsClient.Views.PersonManageView"
+             x:DataType="vm:PersonManageViewModel">
+  <DockPanel Margin="16">
+    <Border DockPanel.Dock="Top" Classes="toolbar">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <TextBlock Text="姓名单字：" Classes="formLabel" Foreground="{DynamicResource Wms.TextBrush}" />
+        <TextBox Classes="search" Text="{Binding Keyword}" PlaceholderText="输入任意一个字，如「王」" />
+        <Button Classes="toolbar" Content="查询 / 刷新" Command="{Binding LoadCommand}" IsDefault="True" />
+        <Border Width="8" />
+        <Button Classes="toolbar" Content="新增" Command="{Binding CreateCommand}" />
+        <Button Classes="toolbar" Content="修改" Command="{Binding EditCommand}" />
+        <Button Classes="toolbar" Content="删除" Command="{Binding DeleteCommand}" />
+      </StackPanel>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Classes="statusBar">
+      <TextBlock Text="{Binding StatusMessage}" Classes="secondary" />
+    </Border>
+
+    <Border Classes="tableCard">
+      <Panel>
+        <DataGrid x:DataType="vm:PersonManageViewModel"
+                  ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}"
+                  IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column"
+                  CanUserReorderColumns="False"
+                  DoubleTapped="OnDoubleTapped">
+          <DataGrid.Columns>
+            <DataGridTextColumn x:DataType="vm:PersonRow" Header="ID" Binding="{Binding Id}" Width="60" />
+            <DataGridTextColumn x:DataType="vm:PersonRow" Header="人员代码" Binding="{Binding PersonCode}" Width="120" />
+            <DataGridTextColumn x:DataType="vm:PersonRow" Header="姓名" Binding="{Binding Name}" Width="110" />
+            <DataGridTextColumn x:DataType="vm:PersonRow" Header="性别" Binding="{Binding Gender}" Width="70" />
+            <DataGridTextColumn x:DataType="vm:PersonRow" Header="出生日期" Binding="{Binding BirthDate}" Width="120" />
+            <DataGridTextColumn x:DataType="vm:PersonRow" Header="身份证号" Binding="{Binding IdCard}" Width="180" />
+            <DataGridTextColumn x:DataType="vm:PersonRow" Header="电话" Binding="{Binding Phone}" Width="130" />
+            <DataGridTextColumn x:DataType="vm:PersonRow" Header="籍贯" Binding="{Binding Hometown}" Width="110" />
+            <DataGridTextColumn x:DataType="vm:PersonRow" Header="地址" Binding="{Binding Address}" Width="*" />
+          </DataGrid.Columns>
+        </DataGrid>
+        <controls:ListStateOverlay State="{Binding State}" Message="{Binding Placeholder}" />
+      </Panel>
+    </Border>
+  </DockPanel>
+</UserControl>

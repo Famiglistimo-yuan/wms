@@ -19,6 +19,7 @@
           <SolidColorBrush x:Key="Wms.ErrorTextBrush" Color="#B91C1C" />
           <SolidColorBrush x:Key="Wms.SuccessBgBrush" Color="#DCFCE7" />
           <SolidColorBrush x:Key="Wms.SuccessTextBrush" Color="#15803D" />
+          <SolidColorBrush x:Key="Wms.OverlayBrush" Color="#CCFFFFFF" />
           <SolidColorBrush x:Key="Wms.SidebarBrush" Color="#0F172A" />
           <SolidColorBrush x:Key="Wms.SidebarTextBrush" Color="#CBD5E1" />
           <SolidColorBrush x:Key="Wms.SidebarSectionBrush" Color="#64748B" />
@@ -37,6 +38,7 @@
           <SolidColorBrush x:Key="Wms.ErrorTextBrush" Color="#B91C1C" />
           <SolidColorBrush x:Key="Wms.SuccessBgBrush" Color="#DCFCE7" />
           <SolidColorBrush x:Key="Wms.SuccessTextBrush" Color="#15803D" />
+          <SolidColorBrush x:Key="Wms.OverlayBrush" Color="#CCFFFFFF" />
           <SolidColorBrush x:Key="Wms.SidebarBrush" Color="#0F172A" />
           <SolidColorBrush x:Key="Wms.SidebarTextBrush" Color="#CBD5E1" />
           <SolidColorBrush x:Key="Wms.SidebarSectionBrush" Color="#64748B" />
@@ -55,6 +57,7 @@
           <SolidColorBrush x:Key="Wms.ErrorTextBrush" Color="#FCA5A5" />
           <SolidColorBrush x:Key="Wms.SuccessBgBrush" Color="#052E16" />
           <SolidColorBrush x:Key="Wms.SuccessTextBrush" Color="#86EFAC" />
+          <SolidColorBrush x:Key="Wms.OverlayBrush" Color="#CC111827" />
           <SolidColorBrush x:Key="Wms.SidebarBrush" Color="#0F172A" />
           <SolidColorBrush x:Key="Wms.SidebarTextBrush" Color="#CBD5E1" />
           <SolidColorBrush x:Key="Wms.SidebarSectionBrush" Color="#64748B" />
@@ -180,6 +183,38 @@
   <!-- 表单标签 -->
   <Style Selector="TextBlock.formLabel">
     <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+
+  <!-- 列表页工具栏与状态栏 -->
+  <Style Selector="Border.toolbar">
+    <Setter Property="Background" Value="{DynamicResource Wms.SurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Wms.BorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="14,12" />
+  </Style>
+  <Style Selector="Border.statusBar">
+    <Setter Property="Padding" Value="6,8" />
+  </Style>
+  <Style Selector="TextBox.search">
+    <Setter Property="MinWidth" Value="220" />
+    <Setter Property="MinHeight" Value="34" />
+  </Style>
+  <Style Selector="Button.toolbar">
+    <Setter Property="MinHeight" Value="34" />
+    <Setter Property="Padding" Value="14,0" />
+  </Style>
+  <Style Selector="Border.tableCard">
+    <Setter Property="Background" Value="{DynamicResource Wms.SurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Wms.BorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="8" />
+  </Style>
+  <Style Selector="DataGrid">
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
     <Setter Property="FontSize" Value="13" />
   </Style>
 </Styles>
