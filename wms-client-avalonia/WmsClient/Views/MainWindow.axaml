@@ -5,7 +5,7 @@
         x:DataType="vm:MainWindowViewModel"
         Title="仓库管理系统"
         Icon="/Assets/wms.png"
-        Width="1000" Height="680" MinWidth="900" MinHeight="600"
+        Width="1100" Height="720" MinWidth="960" MinHeight="640"
         WindowStartupLocation="CenterScreen">
 
     <TransitioningContentControl Content="{Binding Navigation.CurrentPage}" />

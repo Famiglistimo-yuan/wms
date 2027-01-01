@@ -35,6 +35,16 @@ public sealed partial class LoginViewModel : ViewModelBase
     [ObservableProperty] private string _password = "";
     [ObservableProperty] private string _errorMessage = "";
 
+    /// <summary>口令是否掩码显示。</summary>
+    [ObservableProperty] private bool _isPasswordHidden = true;
+
+    /// <summary>TextBox.PasswordChar：隐藏时实心圆，显示时 '\0' 不掩码。</summary>
+    public char PasswordMask => IsPasswordHidden ? '●' : '\0';
+
+    partial void OnIsPasswordHiddenChanged(bool value) => OnPropertyChanged(nameof(PasswordMask));
+
+    [RelayCommand] private void TogglePassword() => IsPasswordHidden = !IsPasswordHidden;
+
     public bool HasError => !string.IsNullOrEmpty(ErrorMessage);
 
     partial void OnErrorMessageChanged(string value) => OnPropertyChanged(nameof(HasError));

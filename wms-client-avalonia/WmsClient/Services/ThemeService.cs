@@ -54,12 +54,12 @@ public sealed partial class ThemeService : ObservableObject
     public void Toggle()
     {
         Variant = IsDark ? ThemeVariant.Light : ThemeVariant.Dark;
-        OnPropertyChanged(nameof(ToggleLabel));
     }
 
     partial void OnVariantChanged(ThemeVariant value)
     {
         if (Application.Current is { } app) app.RequestedThemeVariant = value;
+        OnPropertyChanged(nameof(IsDark));
         OnPropertyChanged(nameof(ToggleLabel));
         try
         {

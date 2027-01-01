@@ -1,17 +1,42 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:WmsClient.ViewModels"
+             xmlns:controls="using:WmsClient.Controls"
              x:Class="WmsClient.Views.HomeView"
              x:DataType="vm:HomeViewModel">
   <ScrollViewer>
-    <StackPanel Margin="24" Spacing="16" MaxWidth="760" HorizontalAlignment="Left">
-      <Border Classes="card">
-        <StackPanel Spacing="8">
-          <TextBlock Text="{Binding Greeting}" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource Wms.TextBrush}" />
-          <TextBlock Classes="secondary" TextWrapping="Wrap"
-                     Text="从左侧菜单进入各功能。「更多」里可以查看版本、测试服务端连通性和切换深浅色主题。" />
-        </StackPanel>
-      </Border>
+    <StackPanel Margin="28,32,28,20" Spacing="18" MaxWidth="960" HorizontalAlignment="Left">
+      <StackPanel Spacing="4">
+        <TextBlock Text="{Binding Greeting}" Classes="headline" />
+        <TextBlock Text="{Binding Today}" Classes="secondary" />
+      </StackPanel>
+
+      <TextBlock Text="快捷入口" Classes="sectionTitle" Margin="0,4,0,0" />
+      <ItemsControl ItemsSource="{Binding QuickLinks}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:MenuItemViewModel">
+            <Button Classes="quickLink" Command="{Binding OpenItemCommand}" IsVisible="{Binding IsVisible}"
+                    Margin="0,0,12,12" HorizontalAlignment="Left">
+              <Grid ColumnDefinitions="40,*" Margin="6,2,10,2">
+                <Border Grid.Column="0" Width="40" Height="40" CornerRadius="10"
+                        Background="{DynamicResource Wms.BrandTintBrush}" VerticalAlignment="Center">
+                  <controls:Icon Data="{Binding Icon}" Size="20" Foreground="{DynamicResource Wms.Brand}"
+                                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2" Margin="14,0,12,0">
+                  <TextBlock Text="{Binding Title}" Classes="sectionTitle" FontSize="14" />
+                  <TextBlock Text="进入 →" Classes="caption" />
+                </StackPanel>
+              </Grid>
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

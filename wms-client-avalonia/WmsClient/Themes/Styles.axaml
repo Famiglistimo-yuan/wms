@@ -646,7 +646,7 @@
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
 
-  <!-- ============================ 过渡别名（旧页面仍引用，壳与登录重做后移除） ============================ -->
+  <!-- ============================ 过渡别名（业务页重排前仍引用） ============================ -->
   <Style Selector="Button.accent">
     <Setter Property="Background" Value="{DynamicResource Wms.BrandGradient}" />
     <Setter Property="Foreground" Value="{DynamicResource Wms.OnBrand}" />
@@ -665,31 +665,94 @@
     <Setter Property="MinHeight" Value="36" />
     <Setter Property="Padding" Value="14,0" />
   </Style>
-  <Style Selector="Button.link">
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="Foreground" Value="{DynamicResource Wms.Text2Brush}" />
-    <Setter Property="Padding" Value="8,2" />
-    <Setter Property="CornerRadius" Value="4" />
+
+  <!-- ============================ 侧栏导航 ============================ -->
+  <Style Selector="TextBlock.sectionHeader">
+    <Setter Property="Foreground" Value="{DynamicResource Wms.SidebarSectionBrush}" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Margin" Value="12,12,0,4" />
   </Style>
-  <Style Selector="Button.menuItem">
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="Foreground" Value="{DynamicResource Wms.SidebarTextBrush}" />
-    <Setter Property="HorizontalAlignment" Value="Stretch" />
-    <Setter Property="HorizontalContentAlignment" Value="Left" />
-    <Setter Property="Padding" Value="12,9" />
+  <Style Selector="Border.navBg">
     <Setter Property="CornerRadius" Value="8" />
-    <Setter Property="MinHeight" Value="38" />
-    <Setter Property="FontSize" Value="14" />
-    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
   </Style>
-  <Style Selector="Button.menuItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+  <Style Selector="Panel.navItem.active > Border.navBg">
+    <Setter Property="Background" Value="{DynamicResource Wms.SidebarActiveBrush}" />
+  </Style>
+  <Style Selector="Border.navBar">
+    <Setter Property="Width" Value="3" />
+    <Setter Property="Height" Value="16" />
+    <Setter Property="CornerRadius" Value="2" />
+    <Setter Property="Background" Value="{DynamicResource Wms.Brand}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="Panel.navItem.active > Border.navBar">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="Button.navButton">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="14,7,10,7" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.SidebarTextBrush}" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+  </Style>
+  <Style Selector="Button.navButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource Wms.SidebarHoverBrush}" />
     <Setter Property="Foreground" Value="{DynamicResource Wms.SidebarTextBrush}" />
   </Style>
-  <Style Selector="TextBlock.sectionHeader">
+  <Style Selector="Button.navButton > StackPanel > controls|Icon">
+    <Setter Property="Margin" Value="0" />
     <Setter Property="Foreground" Value="{DynamicResource Wms.SidebarSectionBrush}" />
-    <Setter Property="FontSize" Value="12" />
+  </Style>
+  <Style Selector="Panel.navItem.active Button.navButton">
+    <Setter Property="Foreground" Value="{DynamicResource Wms.Brand}" />
     <Setter Property="FontWeight" Value="SemiBold" />
-    <Setter Property="Margin" Value="12,14,0,4" />
+  </Style>
+  <Style Selector="Panel.navItem.active Button.navButton > StackPanel > controls|Icon">
+    <Setter Property="Foreground" Value="{DynamicResource Wms.Brand}" />
+  </Style>
+
+  <!-- ============================ 首页快捷入口 ============================ -->
+  <Style Selector="Button.quickLink">
+    <Setter Property="Background" Value="{DynamicResource Wms.SurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Wms.BorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="10,12" />
+    <Setter Property="MinWidth" Value="190" />
+    <Setter Property="MinHeight" Value="76" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+  </Style>
+  <Style Selector="Button.quickLink:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Wms.SurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Wms.Brand}" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.TextBrush}" />
+  </Style>
+  <Style Selector="Button.quickLink:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Wms.Surface2Brush}" />
+  </Style>
+
+  <!-- ============================ 登录 ============================ -->
+  <Style Selector="TextBox.loginInput">
+    <Setter Property="MinHeight" Value="40" />
+    <Setter Property="Padding" Value="40,6,44,6" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+  <Style Selector="Button.reveal">
+    <Setter Property="Width" Value="30" />
+    <Setter Property="MinWidth" Value="30" />
+    <Setter Property="MinHeight" Value="30" />
+    <Setter Property="Height" Value="30" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Margin" Value="0,0,5,0" />
   </Style>
 </Styles>
