@@ -1,0 +1,47 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WmsClient.ViewModels"
+             xmlns:controls="using:WmsClient.Controls"
+             x:Class="WmsClient.Views.StatsFlowView"
+             x:DataType="vm:StatsFlowViewModel">
+  <DockPanel Margin="16">
+    <Border DockPanel.Dock="Top" Classes="toolbar">
+      <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="起始日期" Classes="formLabel" Margin="0,0,8,0" Foreground="{DynamicResource Wms.TextBrush}" />
+        <DatePicker Grid.Column="1" SelectedDate="{Binding From}" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="2" Text="截止日期" Classes="formLabel" Margin="16,0,8,0" Foreground="{DynamicResource Wms.TextBrush}" />
+        <DatePicker Grid.Column="3" SelectedDate="{Binding To}" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="4" Text="{Binding StatusMessage}" Classes="secondary" Margin="16,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap" />
+        <Button Grid.Column="5" Classes="accent toolbar" Content="统计" Command="{Binding QueryCommand}" IsDefault="True" />
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Classes="statusBar">
+      <TextBlock Text="{Binding MinFlowText}" Classes="secondary" TextWrapping="Wrap" />
+    </Border>
+
+    <Grid RowDefinitions="*,Auto" Margin="0,12,0,0" RowSpacing="12">
+      <Border Grid.Row="0" Classes="card" Padding="8" MinHeight="230">
+        <Panel>
+          <controls:BarChart Items="{Binding ChartItems}" SeriesAName="进仓数量" SeriesBName="出仓数量" />
+          <controls:ListStateOverlay State="{Binding OverlayState}" Message="{Binding Placeholder}" />
+        </Panel>
+      </Border>
+
+      <Border Grid.Row="1" Classes="tableCard" MaxHeight="200">
+        <DataGrid ItemsSource="{Binding Items}" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column"
+                  CanUserReorderColumns="False" MaxHeight="184">
+          <DataGrid.Columns>
+            <DataGridTextColumn x:DataType="vm:FlowRow" Header="物料代码" Binding="{Binding MaterialCode}" Width="130" />
+            <DataGridTextColumn x:DataType="vm:FlowRow" Header="名称" Binding="{Binding Name}" Width="160" />
+            <DataGridTextColumn x:DataType="vm:FlowRow" Header="规格型号" Binding="{Binding Spec}" Width="130" />
+            <DataGridTextColumn x:DataType="vm:FlowRow" Header="单位" Binding="{Binding Unit}" Width="70" />
+            <DataGridTextColumn x:DataType="vm:FlowRow" Header="进仓" Binding="{Binding In}" Width="100" />
+            <DataGridTextColumn x:DataType="vm:FlowRow" Header="出仓" Binding="{Binding Out}" Width="100" />
+            <DataGridTextColumn x:DataType="vm:FlowRow" Header="合计" Binding="{Binding Total}" Width="*" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </Border>
+    </Grid>
+  </DockPanel>
+</UserControl>

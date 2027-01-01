@@ -31,5 +31,8 @@ public static class AppServices
         .AddTransient<UserManageViewModel>()
         .AddTransient<UserEditViewModel>()
         .AddTransient<ChangePasswordViewModel>()
-        .AddTransient<UserGrantViewModel>();
+        .AddTransient<UserGrantViewModel>()
+        .AddTransient<StatsFlowViewModel>()
+        .AddTransient<ReportMonthlyOrdersViewModel>()
+        .AddTransient<ReportLedgerViewModel>();
 }

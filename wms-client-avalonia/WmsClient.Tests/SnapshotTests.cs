@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Microsoft.Extensions.DependencyInjection;
 using WmsClient;
+using WmsClient.Controls;
 using WmsClient.Services;
 using WmsClient.ViewModels;
 using WmsClient.Views;
@@ -167,6 +168,30 @@ public class SnapshotTests
             vm.CanSave = true;
             vm.StatusMessage = "正在编辑「zhangsan（张三）」的直接授权";
             Snap(new UserGrantView { DataContext = vm }, 1000, 680, "09-user-grant.png");
+        });
+    }
+
+    [Fact]
+    public void Render_StatsFlow_WithChart()
+    {
+        Headless.Run(() =>
+        {
+            var provider = NewProvider();
+            var vm = provider.GetRequiredService<StatsFlowViewModel>();
+            var stats = new List<Contracts.MaterialFlowStat>();
+            var rnd = new Random(7);
+            for (var i = 1; i <= 14; i++)
+            {
+                var (inn, outq) = (rnd.Next(0, 900), rnd.Next(0, 900));
+                stats.Add(new Contracts.MaterialFlowStat { MaterialCode = $"M{i:000}", Name = $"物料{i}", Spec = $"规格{i}", Unit = "件", InQty = inn, OutQty = outq, TotalFlow = inn + outq });
+            }
+            stats.Add(new Contracts.MaterialFlowStat { MaterialCode = "M900", Name = "呆滞件", Spec = "-", Unit = "件", InQty = 1, OutQty = 0, TotalFlow = 1 });
+            stats = stats.OrderByDescending(s => s.TotalFlow).ToList();
+            vm.ChartItems = stats.Take(StatsFlowViewModel.MaxChartItems).Select(i => new BarChartItem($"{i.MaterialCode} {i.Name}", i.InQty, i.OutQty)).ToList();
+            vm.Items = new(stats.Select(i => new FlowRow(i)));
+            vm.MinFlowText = "流动量最小的物料：M900 呆滞件（进仓 1，出仓 0，合计 1 件）";
+            vm.StatusMessage = "共 15 种物料";
+            Snap(new StatsFlowView { DataContext = vm }, 1000, 680, "10-stats-flow.png");
         });
     }
 

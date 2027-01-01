@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Platform.Storage;
 using WmsClient.Dialogs;
 using WmsClient.ViewModels;
 
@@ -53,6 +54,25 @@ public sealed class DialogService
         if (Owner is not { } owner) return;
         var window = new TWindow { DataContext = viewModel };
         window.Show(owner);
+    }
+
+    /// <summary>
+    /// 导出报表：弹保存对话框写入字节（FR-5）。返回状态文案「已导出：路径」/「已取消保存」；写盘失败抛出。
+    /// </summary>
+    public async Task<string> SaveBytesAsync(string suggestedName, string extension, byte[] bytes)
+    {
+        if (Owner is not { } owner) return "没有可用窗口";
+        var type = new FilePickerFileType(extension.TrimStart('.').ToUpperInvariant() + " 文件") { Patterns = ["*" + extension] };
+        var file = await owner.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        {
+            SuggestedFileName = suggestedName,
+            DefaultExtension = extension,
+            FileTypeChoices = [type],
+        });
+        if (file is null) return "已取消保存";
+        await using (var stream = await file.OpenWriteAsync())
+            await stream.WriteAsync(bytes);
+        return $"已导出：{file.Path.LocalPath}";
     }
 
     private async Task<bool?> ShowAsync(string message, string title, MessageKind kind, bool confirm)
