@@ -12,8 +12,9 @@ namespace WmsClient.Tests;
 /// <summary>
 /// 视图快照：把页面渲染成 PNG（输出在测试 bin 目录的 snapshots/ 下）。
 /// 目的是捕获运行时 XAML 错误（资源缺失、绑定失败等）并让布局可被人眼核对；
-/// 不做像素断言。
+/// 不做像素断言。CI 环境缺少 Skia 原生依赖时按 Category=Snapshot 过滤掉。
 /// </summary>
+[Trait("Category", "Snapshot")]
 public class SnapshotTests
 {
     private static readonly string OutDir =

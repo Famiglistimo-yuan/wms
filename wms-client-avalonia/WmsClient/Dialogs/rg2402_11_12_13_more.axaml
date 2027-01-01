@@ -11,9 +11,13 @@
 
     <Grid ColumnDefinitions="88,*" RowDefinitions="Auto,Auto,Auto,Auto">
       <TextBlock Grid.Row="0" Grid.Column="0" Text="当前版本" Classes="secondary formLabel" />
-      <TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Center">
-        <Run Text="Avalonia 版 v" /><Run Text="{Binding Version}" />
-      </TextBlock>
+      <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Spacing="10">
+        <TextBlock VerticalAlignment="Center">
+          <Run Text="Avalonia 版 v" /><Run Text="{Binding Version}" />
+        </TextBlock>
+        <Button Content="检查更新" Command="{Binding CheckUpdateCommand}" Padding="10,2" />
+        <TextBlock Text="{Binding UpdateStatus}" Classes="secondary" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="260" />
+      </StackPanel>
 
       <TextBlock Grid.Row="1" Grid.Column="0" Text="项目主页" Classes="secondary formLabel" Margin="0,10,12,0" />
       <Button Grid.Row="1" Grid.Column="1" Content="前往 GitHub ↗" Command="{Binding OpenGitHubCommand}"

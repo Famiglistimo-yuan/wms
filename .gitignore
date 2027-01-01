@@ -26,6 +26,7 @@ downloads/
 ### Avalonia 客户端（.NET 构建产物；wms-client-avalonia/ 不入 Maven 反应堆） ###
 wms-client-avalonia/**/bin/
 wms-client-avalonia/**/obj/
+wms-client-avalonia/**/publish/
 
 ### OS ###
 Thumbs.db

@@ -22,6 +22,7 @@
 ./mvnw -pl wms-common install -DskipTests   # 前置：改过 wms-common 后须重装，否则 client 从 .m2 加载过期 jar
 ./mvnw -f wms-client/pom.xml javafx:run      # 启动客户端（须以 client 为当前项目，根目录下 javafx: 前缀解析不到插件）
 dotnet build wms-client-avalonia/WmsClient.sln      # Avalonia 客户端构建验证（改完该模块必须跑）
+dotnet test wms-client-avalonia/WmsClient.sln       # Avalonia 单元测试 + 视图快照（输出在 WmsClient.Tests/bin/.../snapshots/）
 dotnet run --project wms-client-avalonia/WmsClient  # 启动 Avalonia 客户端（服务端同样先起）
 ```
 
