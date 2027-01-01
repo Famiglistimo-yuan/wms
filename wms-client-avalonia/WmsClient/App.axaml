@@ -1,0 +1,23 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="WmsClient.App"
+             xmlns:local="using:WmsClient"
+             RequestedThemeVariant="Default">
+    <!-- "Default" 跟随系统；运行时由 ThemeService 按用户偏好切换 Light / Dark -->
+    <!-- 品牌强调色：Fluent 的 SystemAccentColor 系列及选中 / 聚焦等全部由 ColorPaletteResources 派生 -->
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <FluentTheme>
+            <FluentTheme.Palettes>
+                <ColorPaletteResources x:Key="Light" Accent="#7C5CFC" RegionColor="#FFFFFF" />
+                <ColorPaletteResources x:Key="Dark" Accent="#8F7BFF" RegionColor="#121829" />
+            </FluentTheme.Palettes>
+        </FluentTheme>
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+        <StyleInclude Source="avares://WmsClient/Themes/Icons.axaml" />
+        <StyleInclude Source="avares://WmsClient/Themes/Styles.axaml" />
+    </Application.Styles>
+</Application>

@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WmsClient.ViewModels"
+             xmlns:controls="using:WmsClient.Controls"
+             xmlns:contracts="using:WmsClient.Contracts"
+             x:Class="WmsClient.Views.UserGrantView"
+             x:DataType="vm:UserGrantViewModel">
+  <DockPanel Margin="16">
+    <Border DockPanel.Dock="Top" Classes="toolbar">
+      <Grid ColumnDefinitions="*,Auto">
+        <Panel Grid.Column="0" MaxWidth="360" HorizontalAlignment="Left">
+          <TextBox Classes="search" Text="{Binding Keyword}" PlaceholderText="搜索用户名 / 人员编号 / 姓名" />
+          <controls:Icon Data="{StaticResource Icon.Search}" Size="16" Foreground="{DynamicResource Wms.Text3Brush}"
+                         HorizontalAlignment="Left" VerticalAlignment="Center" Margin="12,0,0,0" IsHitTestVisible="False" />
+        </Panel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+          <Button Classes="ghost" Command="{Binding SearchUsersCommand}" IsDefault="True">搜索用户</Button>
+          <Button Classes="ghost" Command="{Binding ReloadCommand}">
+            <StackPanel Orientation="Horizontal">
+              <controls:Icon Data="{StaticResource Icon.Refresh}" Size="15" />
+              <TextBlock Text="刷新全部" Margin="6,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Border Width="8" />
+          <Button Classes="ghost" Content="全部允许" Command="{Binding AllowAllCommand}" IsEnabled="{Binding IsEditing}" />
+          <Button Classes="ghost" Content="全部禁止" Command="{Binding DenyAllCommand}" IsEnabled="{Binding IsEditing}" />
+          <Button Classes="primary" Command="{Binding SaveCommand}" IsEnabled="{Binding CanSave}">
+            <StackPanel Orientation="Horizontal">
+              <controls:Icon Data="{StaticResource Icon.Check}" Size="15" />
+              <TextBlock Text="保存授权" Margin="6,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Classes="statusBar">
+      <TextBlock Text="{Binding StatusMessage}" Classes="secondary" TextWrapping="Wrap" />
+    </Border>
+
+    <Grid ColumnDefinitions="260,*" Margin="0,12,0,0">
+      <Border Grid.Column="0" Classes="card" Padding="8" Margin="0,0,12,0">
+        <ListBox ItemsSource="{Binding Users}" SelectedItem="{Binding SelectedUser}" x:DataType="vm:UserGrantViewModel"
+                 Background="Transparent" BorderThickness="0">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="contracts:UserVO">
+              <Grid ColumnDefinitions="28,*" Margin="6,4">
+                <Border Grid.Column="0" Width="28" Height="28" CornerRadius="14" Background="{DynamicResource Wms.BrandTintStrongBrush}" VerticalAlignment="Center">
+                  <TextBlock Text="{Binding Username[0]}" Foreground="{DynamicResource Wms.Brand}" FontWeight="SemiBold" FontSize="12"
+                             HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel Grid.Column="1" Spacing="1" Margin="8,0,0,0" VerticalAlignment="Center">
+                  <TextBlock Text="{Binding Username}" FontWeight="SemiBold" FontSize="13" />
+                  <TextBlock Classes="caption"><Run Text="{Binding PersonCode}" /><Run Text=" " /><Run Text="{Binding RealName}" /></TextBlock>
+                </StackPanel>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Border>
+
+      <Border Grid.Column="1" Classes="tableCard">
+        <DataGrid ItemsSource="{Binding Permissions}" IsReadOnly="True" SelectionMode="Single"
+                  HeadersVisibility="Column" CanUserReorderColumns="False" IsEnabled="{Binding IsEditing}">
+          <DataGrid.Columns>
+            <DataGridTextColumn x:DataType="vm:PermissionAssignItem" Header="权限项" Binding="{Binding PermName}" Width="180" />
+            <DataGridTextColumn x:DataType="vm:PermissionAssignItem" Header="权限码" Binding="{Binding PermCode}" Width="*" />
+            <DataGridTemplateColumn x:DataType="vm:PermissionAssignItem" Header="直接授权" Width="160">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate x:DataType="vm:PermissionAssignItem">
+                  <ToggleSwitch IsChecked="{Binding IsAllowed, Mode=TwoWay}" OnContent="允许" OffContent="禁止"
+                                IsEnabled="{Binding !IsLocked}" Margin="6,0" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+          </DataGrid.Columns>
+        </DataGrid>
+      </Border>
+    </Grid>
+  </DockPanel>
+</UserControl>

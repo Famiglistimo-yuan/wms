@@ -1,0 +1,16 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:WmsClient.ViewModels"
+        x:Class="WmsClient.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="仓库管理系统"
+        Icon="/Assets/wms.png"
+        Width="1100" Height="720" MinWidth="960" MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="-1">
+
+    <!-- 自绘标题栏（ADR-012 Avalonia 版）：系统标题栏隐藏，拖动由壳的顶栏 / 登录页背景处理 -->
+    <TransitioningContentControl Content="{Binding Navigation.CurrentPage}" />
+
+</Window>

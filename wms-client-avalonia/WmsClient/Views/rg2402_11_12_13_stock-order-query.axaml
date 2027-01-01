@@ -1,0 +1,76 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WmsClient.ViewModels"
+             xmlns:controls="using:WmsClient.Controls"
+             x:Class="WmsClient.Views.StockOrderQueryView"
+             x:DataType="vm:StockOrderQueryViewModel">
+  <DockPanel Margin="16">
+    <Border DockPanel.Dock="Top" Classes="toolbar">
+      <StackPanel Spacing="10">
+        <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*,Auto,Auto">
+          <TextBlock Grid.Column="0" Text="日期" Classes="formLabel" Margin="0,0,8,0" />
+          <DatePicker Grid.Column="1" SelectedDate="{Binding DateFrom}" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="2" Text="至" Classes="formLabel" Margin="8,0,8,0" />
+          <DatePicker Grid.Column="3" SelectedDate="{Binding DateTo}" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="4" Text="类型" Classes="formLabel" Margin="16,0,8,0" />
+          <ComboBox Grid.Column="5" ItemsSource="{Binding TypeOptions}" SelectedItem="{Binding TypeLabel}" MinWidth="84" />
+          <Border Grid.Column="6" Width="12" />
+          <Button Grid.Column="7" Classes="primary" Command="{Binding SearchCommand}" IsDefault="True">
+            <StackPanel Orientation="Horizontal">
+              <controls:Icon Data="{StaticResource Icon.Search}" Size="15" />
+              <TextBlock Text="查询" Margin="6,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Grid.Column="8" Classes="ghost" Command="{Binding ResetCommand}" Margin="8,0,0,0">重置</Button>
+        </Grid>
+        <Grid ColumnDefinitions="Auto,*,Auto,*,Auto,*">
+          <TextBlock Grid.Column="0" Text="物料" Classes="formLabel" Margin="0,0,8,0" />
+          <TextBox Grid.Column="1" Text="{Binding Material}" PlaceholderText="代码 / 名称" Margin="0,0,16,0" />
+          <TextBlock Grid.Column="2" Text="操作人" Classes="formLabel" Margin="0,0,8,0" />
+          <TextBox Grid.Column="3" Text="{Binding Operator}" Margin="0,0,16,0" />
+          <TextBlock Grid.Column="4" Text="备注" Classes="formLabel" Margin="0,0,8,0" />
+          <TextBox Grid.Column="5" Text="{Binding Remark}" PlaceholderText="子串匹配" />
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Classes="statusBar">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" Margin="0,0,12,0">
+          <TextBlock Text="{Binding StatusMessage}" Classes="secondary" VerticalAlignment="Center" />
+          <Button Classes="ghost small" Content="查看选中单据详情" Command="{Binding DetailCommand}" Padding="8,0" />
+        </StackPanel>
+        <controls:PagerControl Grid.Column="1" DataContext="{Binding Pager}" VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+
+    <Border Classes="tableCard">
+      <Panel>
+        <DataGrid x:DataType="vm:StockOrderQueryViewModel"
+                  ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}"
+                  IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column"
+                  CanUserReorderColumns="False" DoubleTapped="OnDoubleTapped">
+          <DataGrid.Columns>
+            <DataGridTextColumn x:DataType="vm:OrderRow" Header="单号" Binding="{Binding OrderNo}" Width="170" />
+            <DataGridTemplateColumn x:DataType="vm:OrderRow" Header="类型" Width="80">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate x:DataType="vm:OrderRow">
+                  <Border Classes="badge" Classes.info="{Binding IsInbound}" Classes.warning="{Binding !IsInbound}">
+                    <TextBlock Text="{Binding TypeLabel}" />
+                  </Border>
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTextColumn x:DataType="vm:OrderRow" Header="日期" Binding="{Binding OrderDate}" Width="110" />
+            <DataGridTextColumn x:DataType="vm:OrderRow" Header="操作人" Binding="{Binding OperatorName}" Width="100" />
+            <DataGridTextColumn x:DataType="vm:OrderRow" Header="经手人" Binding="{Binding HandlerName}" Width="100" />
+            <DataGridTextColumn x:DataType="vm:OrderRow" Header="物料数" Binding="{Binding ItemCount}" Width="80" />
+            <DataGridTextColumn x:DataType="vm:OrderRow" Header="数量合计" Binding="{Binding TotalQuantity}" Width="110" />
+            <DataGridTextColumn x:DataType="vm:OrderRow" Header="备注" Binding="{Binding Remark}" Width="*" />
+          </DataGrid.Columns>
+        </DataGrid>
+        <controls:ListStateOverlay State="{Binding State}" Message="{Binding Placeholder}" />
+      </Panel>
+    </Border>
+  </DockPanel>
+</UserControl>

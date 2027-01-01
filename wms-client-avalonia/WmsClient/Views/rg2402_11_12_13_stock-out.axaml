@@ -1,0 +1,8 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:WmsClient.Controls"
+             x:Class="WmsClient.Views.StockOutView"
+             x:DataType="controls:StockIoPanel">
+  <!-- 程序名 rg2402_11_12_13_stock-out：薄包装，面板逻辑在 StockIoPanel，DataContext 原样下发 -->
+  <controls:StockIoPanel />
+</UserControl>

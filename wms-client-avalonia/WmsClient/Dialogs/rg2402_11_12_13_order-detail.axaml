@@ -1,0 +1,46 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:WmsClient.ViewModels"
+        x:Class="WmsClient.Dialogs.OrderDetailDialog"
+        x:DataType="vm:OrderDetailViewModel"
+        Title="{Binding Title}" Icon="/Assets/wms.png"
+        Width="640" SizeToContent="Height" MaxHeight="720" CanResize="False" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="24" Spacing="14">
+    <Grid ColumnDefinitions="72,*,72,*,72,*" RowDefinitions="Auto,Auto,Auto">
+      <TextBlock Grid.Row="0" Grid.Column="0" Text="类型" Classes="secondary formLabel" />
+      <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding TypeLabel}" />
+      <TextBlock Grid.Row="0" Grid.Column="2" Text="日期" Classes="secondary formLabel" />
+      <TextBlock Grid.Row="0" Grid.Column="3" Text="{Binding OrderDate}" />
+      <TextBlock Grid.Row="0" Grid.Column="4" Text="单号" Classes="secondary formLabel" />
+      <TextBlock Grid.Row="0" Grid.Column="5" Text="{Binding OrderNo}" />
+
+      <TextBlock Grid.Row="1" Grid.Column="0" Text="操作人" Classes="secondary formLabel" Margin="0,8,0,0" />
+      <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding OperatorName}" Margin="0,8,0,0" />
+      <TextBlock Grid.Row="1" Grid.Column="2" Text="经手人" Classes="secondary formLabel" Margin="0,8,0,0" />
+      <TextBlock Grid.Row="1" Grid.Column="3" Text="{Binding HandlerName}" Margin="0,8,0,0" />
+      <TextBlock Grid.Row="1" Grid.Column="4" Text="备注" Classes="secondary formLabel" Margin="0,8,0,0" />
+      <TextBlock Grid.Row="1" Grid.Column="5" Text="{Binding Remark}" Margin="0,8,0,0" TextWrapping="Wrap" />
+
+      <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="6" Classes="secondary" Margin="0,8,0,0">
+        <Run Text="明细共 " /><Run Text="{Binding Items.Count}" /><Run Text=" 条" />
+      </TextBlock>
+    </Grid>
+
+    <Border Classes="tableCard" Padding="4">
+      <DataGrid ItemsSource="{Binding Items}" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column"
+                CanUserReorderColumns="False" MaxHeight="360">
+        <DataGrid.Columns>
+          <DataGridTextColumn x:DataType="vm:OrderItemRow" Header="物料代码" Binding="{Binding MaterialCode}" Width="130" />
+          <DataGridTextColumn x:DataType="vm:OrderItemRow" Header="名称" Binding="{Binding MaterialName}" Width="170" />
+          <DataGridTextColumn x:DataType="vm:OrderItemRow" Header="规格型号" Binding="{Binding Spec}" Width="130" />
+          <DataGridTextColumn x:DataType="vm:OrderItemRow" Header="单位" Binding="{Binding Unit}" Width="70" />
+          <DataGridTextColumn x:DataType="vm:OrderItemRow" Header="数量" Binding="{Binding Quantity}" Width="*" />
+        </DataGrid.Columns>
+      </DataGrid>
+    </Border>
+
+    <Border Classes="divider" Margin="0,4,0,0" />
+    <Button Classes="primary" Content="关闭" IsCancel="True" IsDefault="True" HorizontalAlignment="Right" MinWidth="88" HorizontalContentAlignment="Center" />
+  </StackPanel>
+</Window>

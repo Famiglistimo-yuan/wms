@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WmsClient.ViewModels"
+             xmlns:controls="using:WmsClient.Controls"
+             x:Class="WmsClient.Views.MaterialManageView"
+             x:DataType="vm:MaterialManageViewModel">
+  <DockPanel Margin="16">
+    <Border DockPanel.Dock="Top" Classes="toolbar">
+      <Grid ColumnDefinitions="*,Auto">
+        <Panel Grid.Column="0" MaxWidth="420" HorizontalAlignment="Left">
+          <TextBox Classes="search" Text="{Binding Keyword}" PlaceholderText="搜索物料代码 / 名称 / 规格" />
+          <controls:Icon Data="{StaticResource Icon.Search}" Size="16" Foreground="{DynamicResource Wms.Text3Brush}"
+                         HorizontalAlignment="Left" VerticalAlignment="Center" Margin="12,0,0,0" IsHitTestVisible="False" />
+        </Panel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+          <Button Classes="ghost" Command="{Binding LoadCommand}" IsDefault="True">
+            <StackPanel Orientation="Horizontal">
+              <controls:Icon Data="{StaticResource Icon.Refresh}" Size="15" />
+              <TextBlock Text="刷新" Margin="6,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Classes="primary" Command="{Binding CreateCommand}">
+            <StackPanel Orientation="Horizontal">
+              <controls:Icon Data="{StaticResource Icon.Plus}" Size="15" />
+              <TextBlock Text="新增" Margin="6,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Command="{Binding EditCommand}">
+            <StackPanel Orientation="Horizontal">
+              <controls:Icon Data="{StaticResource Icon.Pencil}" Size="15" />
+              <TextBlock Text="修改" Margin="6,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Classes="danger" Command="{Binding DeleteCommand}">
+            <StackPanel Orientation="Horizontal">
+              <controls:Icon Data="{StaticResource Icon.Trash}" Size="15" />
+              <TextBlock Text="删除" Margin="6,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Classes="statusBar">
+      <TextBlock Text="{Binding StatusMessage}" Classes="secondary" />
+    </Border>
+
+    <Border Classes="tableCard">
+      <Panel>
+        <DataGrid x:DataType="vm:MaterialManageViewModel"
+                  ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}"
+                  IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column"
+                  CanUserReorderColumns="False" DoubleTapped="OnDoubleTapped">
+          <DataGrid.Columns>
+            <DataGridTextColumn x:DataType="vm:MaterialRow" Header="ID" Binding="{Binding Id}" Width="60" />
+            <DataGridTextColumn x:DataType="vm:MaterialRow" Header="物料代码" Binding="{Binding MaterialCode}" Width="130" />
+            <DataGridTextColumn x:DataType="vm:MaterialRow" Header="名称" Binding="{Binding Name}" Width="160" />
+            <DataGridTextColumn x:DataType="vm:MaterialRow" Header="规格型号" Binding="{Binding Spec}" Width="160" />
+            <DataGridTextColumn x:DataType="vm:MaterialRow" Header="单位" Binding="{Binding Unit}" Width="80" />
+            <DataGridTextColumn x:DataType="vm:MaterialRow" Header="库存" Binding="{Binding Stock}" Width="100" />
+            <DataGridTextColumn x:DataType="vm:MaterialRow" Header="备注" Binding="{Binding Remark}" Width="*" />
+          </DataGrid.Columns>
+        </DataGrid>
+        <controls:ListStateOverlay State="{Binding State}" Message="{Binding Placeholder}" />
+      </Panel>
+    </Border>
+  </DockPanel>
+</UserControl>

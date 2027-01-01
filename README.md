@@ -6,6 +6,7 @@
 > 《应用软件开发》课程课题三 · 客户机/服务器（C/S）架构桌面应用
 
 JavaFX 桌面客户端 + Spring Boot REST 服务端 + MySQL 8.x 存储，实现人员/物料档案、进出仓（含一单多料）、菜单级权限直授（allow/deny）、统计报表与客户端自动升级。
+另有一个用 Avalonia（.NET）重写的第二客户端，复用同一服务端接口。
 
 ---
 
@@ -15,6 +16,7 @@ JavaFX 桌面客户端 + Spring Boot REST 服务端 + MySQL 8.x 存储，实现�
 |----|------|------|
 | 运行环境 | JDK | 21 LTS（任意发行版） |
 | 客户端 UI | JavaFX + FXML + Scene Builder | 21.0.x LTS |
+| 第二客户端 UI | Avalonia（C# / .NET 10，MVVM） | 12.0.x LTS |
 | 服务端框架 | Spring Boot（内嵌 Tomcat，端口 8080） | 4.0.8 |
 | 持久层 | MyBatis-Plus（通用 CRUD + 分页） | 3.5.17（boot4 starter） |
 | 数据库 | MySQL | 8.x（≥ 8.0.16） |
@@ -31,6 +33,7 @@ wms/
 ├── wms-server/           # Spring Boot 服务端（REST API）
 ├── wms-client/           # JavaFX 桌面客户端（FXML + Controller）
 ├── wms-updater/          # 独立升级器（纯 JDK + Swing——主程序无法替换自己）
+├── wms-client-avalonia/  # 第二客户端：Avalonia（.NET 10 + MVVM），复用同一 REST API，不入 Maven 反应堆
 ├── docs/                 # 需求 / 技术方案（含 ADR）/ 开发规范 / SQL 脚本
 └── scripts/              # jpackage 打包脚本、图标矢量源
 ```
@@ -55,9 +58,31 @@ mysql -u root -p wms_dev < docs/sql/data.sql
 
 # 4. 启动客户端（另开终端）
 ./mvnw -f wms-client/pom.xml javafx:run
+
+# 5.（可选）Avalonia 第二客户端：需 .NET 10 SDK，服务端同样先启动
+dotnet run --project wms-client-avalonia/WmsClient
 ```
 
 默认管理员：`admin / admin123`（种子数据，权限全开）。
+
+## Avalonia 第二客户端
+
+`wms-client-avalonia/` 是用 Avalonia 12（.NET 10 + MVVM）重写的第二客户端，与 JavaFX 客户端并存，
+复用同一套 REST 接口，服务端零改动（ADR-012）。视图文件沿用 `rg2402_11_12_13_*.axaml` 命名。
+
+```bash
+# 构建 + 单元测试（含把各页面渲染成 PNG 的快照测试，输出在 WmsClient.Tests/bin/.../snapshots/）
+dotnet test wms-client-avalonia/WmsClient.sln
+
+# 启动（服务端先起）；服务端地址可用 --server 参数或 WMS_SERVER_URL 环境变量覆盖
+dotnet run --project wms-client-avalonia/WmsClient --server http://localhost:8080
+
+# 发布自包含单文件（osx-arm64 / osx-x64 / win-x64 / win-x86），用户机器无需安装 .NET
+scripts/publish-avalonia.sh osx-arm64
+```
+
+功能与 JavaFX 版对齐：人员 / 物料档案、进出仓录入与单据查询、用户管理与授权、流量统计与报表导出。
+差异：深浅色主题实时切换；FR-6 自动升级只做「检查并提示」（现有升级链路只认 JavaFX 的 jar）。
 
 ## 打包与自动升级
 

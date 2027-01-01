@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WmsClient.ViewModels"
+             xmlns:controls="using:WmsClient.Controls"
+             xmlns:contracts="using:WmsClient.Contracts"
+             x:Class="WmsClient.Views.ReportLedgerView"
+             x:DataType="vm:ReportLedgerViewModel">
+  <DockPanel Margin="16">
+    <Border DockPanel.Dock="Top" Classes="toolbar">
+      <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="物料" Classes="formLabel" Margin="0,0,8,0" />
+        <ComboBox Grid.Column="1" ItemsSource="{Binding Materials}" SelectedItem="{Binding SelectedMaterial}" MinWidth="260" PlaceholderText="选择物料">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="contracts:MaterialOption">
+              <TextBlock Text="{Binding Label}" />
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+        <TextBlock Grid.Column="2" Text="年份" Classes="formLabel" Margin="16,0,8,0" />
+        <ComboBox Grid.Column="3" ItemsSource="{Binding Years}" SelectedItem="{Binding Year}" MinWidth="90" />
+        <TextBlock Grid.Column="4" Text="格式" Classes="formLabel" Margin="16,0,8,0" />
+        <ComboBox Grid.Column="5" ItemsSource="{Binding Formats}" SelectedItem="{Binding FormatLabel}" MinWidth="130" />
+        <Border Grid.Column="6" Width="12" />
+        <Button Grid.Column="7" Classes="primary" Command="{Binding ExportCommand}" MinWidth="96" HorizontalAlignment="Right">
+          <StackPanel Orientation="Horizontal">
+            <controls:Icon Data="{StaticResource Icon.Download}" Size="15" />
+            <TextBlock Text="{Binding ExportLabel}" Margin="6,0,0,0" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Classes="statusBar">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0" VerticalAlignment="Center">
+          <TextBlock Text="{Binding HeaderText}" FontWeight="SemiBold" Foreground="{DynamicResource Wms.TextBrush}" TextWrapping="Wrap" />
+          <TextBlock Text="{Binding StatusMessage}" Classes="secondary" TextWrapping="Wrap" />
+        </StackPanel>
+        <controls:PagerControl Grid.Column="1" DataContext="{Binding Pager}" VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+
+    <Border Classes="tableCard">
+      <Panel>
+        <DataGrid ItemsSource="{Binding Rows}" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column"
+                  CanUserReorderColumns="False">
+          <DataGrid.Columns>
+            <DataGridTextColumn x:DataType="contracts:LedgerPreviewRow" Header="日期" Binding="{Binding OrderDate}" Width="160" />
+            <DataGridTextColumn x:DataType="contracts:LedgerPreviewRow" Header="进仓" Binding="{Binding InQty}" Width="*" />
+            <DataGridTextColumn x:DataType="contracts:LedgerPreviewRow" Header="出仓" Binding="{Binding OutQty}" Width="*" />
+            <DataGridTextColumn x:DataType="contracts:LedgerPreviewRow" Header="结存" Binding="{Binding Balance}" Width="*" />
+          </DataGrid.Columns>
+        </DataGrid>
+        <controls:ListStateOverlay State="{Binding State}" Message="{Binding Placeholder}" />
+      </Panel>
+    </Border>
+  </DockPanel>
+</UserControl>

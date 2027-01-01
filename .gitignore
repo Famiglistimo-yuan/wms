@@ -23,5 +23,10 @@ data/
 ### FR-6 升级包（服务端外置下载目录，二进制构建产物不入库） ###
 downloads/
 
+### Avalonia 客户端（.NET 构建产物；wms-client-avalonia/ 不入 Maven 反应堆） ###
+wms-client-avalonia/**/bin/
+wms-client-avalonia/**/obj/
+wms-client-avalonia/**/publish/
+
 ### OS ###
 Thumbs.db

@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:WmsClient.Controls"
+             x:Class="WmsClient.Controls.ListStateOverlay"
+             x:DataType="controls:ListStateOverlay"
+             IsVisible="{Binding IsOverlayVisible, RelativeSource={RelativeSource Self}}">
+  <!-- 盖在内容区上的状态层：加载中转圈；空数据用收件箱图标 + 文案；失败用警告图标 + 文案 -->
+  <Panel>
+    <Border Background="{DynamicResource Wms.OverlayBrush}" CornerRadius="12" />
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12" MaxWidth="520">
+      <ProgressBar IsIndeterminate="True" Width="140" HorizontalAlignment="Center"
+                   IsVisible="{Binding IsLoading, RelativeSource={RelativeSource AncestorType=controls:ListStateOverlay}}" />
+      <controls:Icon Data="{StaticResource Icon.Inbox}" Size="44" HorizontalAlignment="Center" Foreground="{DynamicResource Wms.Text3Brush}"
+                     IsVisible="{Binding IsEmpty, RelativeSource={RelativeSource AncestorType=controls:ListStateOverlay}}" />
+      <controls:Icon Data="{StaticResource Icon.Alert}" Size="40" HorizontalAlignment="Center" Foreground="{DynamicResource Wms.WarningBrush}"
+                     IsVisible="{Binding IsFailed, RelativeSource={RelativeSource AncestorType=controls:ListStateOverlay}}" />
+      <TextBlock Text="{Binding Message, RelativeSource={RelativeSource AncestorType=controls:ListStateOverlay}}"
+                 Classes="secondary" FontSize="14" HorizontalAlignment="Center"
+                 TextWrapping="Wrap" TextAlignment="Center" />
+    </StackPanel>
+  </Panel>
+</UserControl>

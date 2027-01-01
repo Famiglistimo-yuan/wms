@@ -65,3 +65,21 @@ jobs:
           name: test-reports
           path: '**/target/surefire-reports/**'
           retention-days: 7
+
+  # Avalonia 第二客户端：构建 + 非快照单元测试（快照测试需要 Skia 原生依赖，CI 不跑）
+  avalonia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build & Test
+        run: |
+          dotnet build wms-client-avalonia/WmsClient.sln -c Release
+          dotnet test wms-client-avalonia/WmsClient.sln --filter "Category!=Snapshot"

@@ -135,6 +135,7 @@ feat(client): 物料档案界面支持分页与模糊查询
 | `common` | `wms-common/` 共享 DTO 模块 |
 | `db` | 数据库脚本（建表、测试数据） |
 | `docs` | `docs/` 文档 |
+| `avalonia` | `wms-client-avalonia/` Avalonia 第二客户端 |
 
 ### 1.4 写作规则
 

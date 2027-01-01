@@ -1,0 +1,80 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:WmsClient.ViewModels"
+        x:Class="WmsClient.Dialogs.PersonEditDialog"
+        x:DataType="vm:PersonEditViewModel"
+        Title="{Binding Title}" Icon="/Assets/wms.png"
+        Width="560" SizeToContent="Height" CanResize="False" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="24" Spacing="14">
+    <Border Classes="errorBanner" IsVisible="{Binding HasError}">
+      <TextBlock Text="{Binding Error}" />
+    </Border>
+
+    <!-- 标签在上、两列排布 -->
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowSpacing="10">
+      <StackPanel Grid.Column="0" Spacing="6">
+        <TextBlock Text="人员代码 *" Classes="caption" />
+        <TextBox Text="{Binding PersonCode}" IsEnabled="{Binding IsCreate}" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="6">
+        <TextBlock Text="姓名 *" Classes="caption" />
+        <TextBox Text="{Binding Name}" />
+      </StackPanel>
+
+      <StackPanel Grid.Column="0" Spacing="6">
+        <TextBlock Text="性别 *" Classes="caption" />
+        <ComboBox ItemsSource="{Binding Genders}" SelectedItem="{Binding Gender}" HorizontalAlignment="Stretch" PlaceholderText="选择" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="6">
+        <TextBlock Text="出生日期" Classes="caption" />
+        <DatePicker SelectedDate="{Binding BirthDate}" HorizontalAlignment="Stretch" />
+      </StackPanel>
+
+      <StackPanel Grid.Column="0" Spacing="6">
+        <TextBlock Text="身份证号" Classes="caption" />
+        <TextBox Text="{Binding IdCard}" PlaceholderText="18 位，末位可为 X" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="6">
+        <TextBlock Text="电话" Classes="caption" />
+        <TextBox Text="{Binding Phone}" />
+      </StackPanel>
+
+      <StackPanel Grid.Column="0" Spacing="6">
+        <TextBlock Text="籍贯" Classes="caption" />
+        <TextBox Text="{Binding Hometown}" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="6">
+        <TextBlock Text="地址" Classes="caption" />
+        <TextBox Text="{Binding Address}" />
+      </StackPanel>
+
+      <StackPanel Grid.Column="0" Grid.ColumnSpan="2" Spacing="6">
+        <TextBlock Text="备注" Classes="caption" />
+        <TextBox Text="{Binding Remark}" />
+      </StackPanel>
+
+      <!-- 仅新增：同事务创建关联登录账号 -->
+      <StackPanel Grid.Column="0" Grid.ColumnSpan="2" IsVisible="{Binding IsCreate}" Margin="0,6,0,0" Spacing="10">
+        <Border Classes="divider" Margin="0" />
+        <CheckBox Content="同时创建登录账号" IsChecked="{Binding IsCreateUser}" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="12" IsVisible="{Binding IsCreateUser}">
+          <StackPanel Grid.Column="0" Spacing="6">
+            <TextBlock Text="用户名" Classes="caption" />
+            <TextBox Text="{Binding Username}" PlaceholderText="字母开头，4-30 位" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="6">
+            <TextBlock Text="初始口令" Classes="caption" />
+            <TextBox Text="{Binding Password}" PasswordChar="●" PlaceholderText="6-20 位字母/数字" />
+          </StackPanel>
+        </Grid>
+      </StackPanel>
+    </Grid>
+
+    <Border Classes="divider" Margin="0,4,0,0" />
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+      <Button Content="取消" IsCancel="True" MinWidth="80" HorizontalContentAlignment="Center" />
+      <Button Classes="primary" Content="保存" Command="{Binding SaveCommand}" IsDefault="True" MinWidth="88" HorizontalContentAlignment="Center" />
+    </StackPanel>
+  </StackPanel>
+</Window>

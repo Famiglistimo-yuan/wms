@@ -1,0 +1,56 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WmsClient.ViewModels"
+             xmlns:controls="using:WmsClient.Controls"
+             xmlns:contracts="using:WmsClient.Contracts"
+             x:Class="WmsClient.Views.ReportMonthlyOrdersView"
+             x:DataType="vm:ReportMonthlyOrdersViewModel">
+  <DockPanel Margin="16">
+    <Border DockPanel.Dock="Top" Classes="toolbar">
+      <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*,Auto,Auto">
+        <TextBlock Grid.Column="0" Text="月份" Classes="formLabel" Margin="0,0,8,0" />
+        <ComboBox Grid.Column="1" ItemsSource="{Binding Years}" SelectedItem="{Binding Year}" MinWidth="90" />
+        <TextBlock Grid.Column="2" Text="年" Classes="formLabel" Margin="6,0,8,0" />
+        <ComboBox Grid.Column="3" ItemsSource="{Binding Months}" SelectedItem="{Binding Month}" MinWidth="70" />
+        <TextBlock Grid.Column="4" Text="月" Classes="formLabel" Margin="6,0,16,0" />
+        <ComboBox Grid.Column="5" ItemsSource="{Binding Formats}" SelectedItem="{Binding FormatLabel}" MinWidth="130" />
+        <Border Grid.Column="6" Width="12" />
+        <Button Grid.Column="7" Classes="ghost" Content="预览" Command="{Binding PreviewCommand}" IsDefault="True" />
+        <Button Grid.Column="8" Classes="primary" Command="{Binding ExportCommand}" Margin="8,0,0,0" MinWidth="96">
+          <StackPanel Orientation="Horizontal">
+            <controls:Icon Data="{StaticResource Icon.Download}" Size="15" />
+            <TextBlock Text="{Binding ExportLabel}" Margin="6,0,0,0" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Classes="statusBar">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Grid.Column="0" Text="{Binding StatusMessage}" Classes="secondary" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0" />
+        <controls:PagerControl Grid.Column="1" DataContext="{Binding Pager}" VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+
+    <Border Classes="tableCard">
+      <Panel>
+        <DataGrid ItemsSource="{Binding Rows}" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column"
+                  CanUserReorderColumns="False">
+          <DataGrid.Columns>
+            <DataGridTextColumn x:DataType="contracts:MonthlyOrderPreviewRow" Header="单号" Binding="{Binding OrderNo}" Width="170" />
+            <DataGridTextColumn x:DataType="contracts:MonthlyOrderPreviewRow" Header="类型" Binding="{Binding TypeLabel}" Width="70" />
+            <DataGridTextColumn x:DataType="contracts:MonthlyOrderPreviewRow" Header="日期" Binding="{Binding OrderDate}" Width="110" />
+            <DataGridTextColumn x:DataType="contracts:MonthlyOrderPreviewRow" Header="操作人" Binding="{Binding OperatorName}" Width="100" />
+            <DataGridTextColumn x:DataType="contracts:MonthlyOrderPreviewRow" Header="经手人" Binding="{Binding HandlerName}" Width="100" />
+            <DataGridTextColumn x:DataType="contracts:MonthlyOrderPreviewRow" Header="物料代码" Binding="{Binding MaterialCode}" Width="110" />
+            <DataGridTextColumn x:DataType="contracts:MonthlyOrderPreviewRow" Header="物料名称" Binding="{Binding MaterialName}" Width="150" />
+            <DataGridTextColumn x:DataType="contracts:MonthlyOrderPreviewRow" Header="单位" Binding="{Binding Unit}" Width="70" />
+            <DataGridTextColumn x:DataType="contracts:MonthlyOrderPreviewRow" Header="数量" Binding="{Binding Quantity}" Width="100" />
+            <DataGridTextColumn x:DataType="contracts:MonthlyOrderPreviewRow" Header="备注" Binding="{Binding Remark}" Width="*" />
+          </DataGrid.Columns>
+        </DataGrid>
+        <controls:ListStateOverlay State="{Binding State}" Message="{Binding Placeholder}" />
+      </Panel>
+    </Border>
+  </DockPanel>
+</UserControl>

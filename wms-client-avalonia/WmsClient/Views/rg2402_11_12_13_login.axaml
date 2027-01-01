@@ -1,0 +1,87 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WmsClient.ViewModels"
+             xmlns:controls="using:WmsClient.Controls"
+             x:Class="WmsClient.Views.LoginView"
+             x:DataType="vm:LoginViewModel">
+  <Panel PointerPressed="OnBackgroundPressed">
+    <!-- 深蓝底 + 两团品牌色柔光，呼应 logo；点在背景上可拖动窗口 -->
+    <Panel.Background>
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="#0B1020" Offset="0" />
+        <GradientStop Color="#1A1F3D" Offset="1" />
+      </LinearGradientBrush>
+    </Panel.Background>
+    <Ellipse Width="760" Height="760" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-220,-300,0,0">
+      <Ellipse.Fill>
+        <RadialGradientBrush>
+          <GradientStop Color="#738B5CF6" Offset="0" />
+          <GradientStop Color="#008B5CF6" Offset="1" />
+        </RadialGradientBrush>
+      </Ellipse.Fill>
+    </Ellipse>
+    <Ellipse Width="860" Height="860" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-260,-320">
+      <Ellipse.Fill>
+        <RadialGradientBrush>
+          <GradientStop Color="#5C6366F1" Offset="0" />
+          <GradientStop Color="#006366F1" Offset="1" />
+        </RadialGradientBrush>
+      </Ellipse.Fill>
+    </Ellipse>
+
+    <Border Classes="loginCard" Width="400" HorizontalAlignment="Center" VerticalAlignment="Center">
+      <StackPanel Spacing="16">
+        <StackPanel Spacing="6" Margin="0,0,0,4">
+          <Image Source="/Assets/wms.png" Width="64" Height="64" HorizontalAlignment="Center" />
+          <TextBlock Text="仓库管理系统" Classes="headline" HorizontalAlignment="Center" />
+          <TextBlock Text="人员 · 物料 · 进出仓 · 账本" Classes="secondary" HorizontalAlignment="Center" />
+        </StackPanel>
+
+        <Border Classes="errorBanner" IsVisible="{Binding HasError}">
+          <TextBlock Text="{Binding ErrorMessage}" />
+        </Border>
+
+        <!-- 字段：标签在上，输入框内带前置图标 -->
+        <StackPanel Spacing="6">
+          <TextBlock Text="用户名" Classes="caption" />
+          <Panel>
+            <TextBox Classes="loginInput" Text="{Binding Username}" PlaceholderText="请输入用户名" />
+            <controls:Icon Data="{StaticResource Icon.User}" Size="16" Foreground="{DynamicResource Wms.Text3Brush}"
+                           HorizontalAlignment="Left" VerticalAlignment="Center" Margin="14,0,0,0" IsHitTestVisible="False" />
+          </Panel>
+        </StackPanel>
+
+        <StackPanel Spacing="6">
+          <TextBlock Text="口令" Classes="caption" />
+          <Panel>
+            <TextBox Classes="loginInput" Text="{Binding Password}" PasswordChar="{Binding PasswordMask}"
+                     PlaceholderText="请输入口令" />
+            <controls:Icon Data="{StaticResource Icon.Lock}" Size="16" Foreground="{DynamicResource Wms.Text3Brush}"
+                           HorizontalAlignment="Left" VerticalAlignment="Center" Margin="14,0,0,0" IsHitTestVisible="False" />
+            <Button Classes="iconButton small reveal" Command="{Binding TogglePasswordCommand}" ToolTip.Tip="显示 / 隐藏口令">
+              <Panel>
+                <controls:Icon Data="{StaticResource Icon.Eye}" Size="16" IsVisible="{Binding IsPasswordHidden}" />
+                <controls:Icon Data="{StaticResource Icon.EyeOff}" Size="16" IsVisible="{Binding !IsPasswordHidden}" />
+              </Panel>
+            </Button>
+          </Panel>
+        </StackPanel>
+
+        <Button Classes="primary large" Command="{Binding LoginCommand}" IsDefault="True"
+                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" MinHeight="44" Margin="0,6,0,0">
+          <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <controls:Icon Data="{StaticResource Icon.Send}" Size="16" />
+            <TextBlock Text="登录" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+
+        <Button Classes="ghost" Command="{Binding MoreCommand}" HorizontalAlignment="Center" Padding="8,2">
+          <StackPanel Orientation="Horizontal">
+            <controls:Icon Data="{StaticResource Icon.Settings}" Size="14" />
+            <TextBlock Text="更多：版本 / 服务端 / 主题" Margin="6,0,0,0" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </Border>
+  </Panel>
+</UserControl>
