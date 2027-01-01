@@ -1,0 +1,24 @@
+using Microsoft.Extensions.DependencyInjection;
+using WmsClient.Services;
+using WmsClient.ViewModels;
+
+namespace WmsClient;
+
+/// <summary>DI 容器装配（App 与无头渲染测试共用）。</summary>
+public static class AppServices
+{
+    public static IServiceCollection ConfigureServices(string[] args) => new ServiceCollection()
+        .AddSingleton(AppSettings.Load(args))
+        .AddSingleton<ApiClient>()
+        .AddSingleton<TokenStore>()
+        .AddSingleton<SessionService>()
+        .AddSingleton<RsaService>()
+        .AddSingleton<ThemeService>()
+        .AddSingleton<NavigationService>()
+        .AddSingleton<DialogService>()
+        .AddSingleton<MainWindowViewModel>()
+        .AddSingleton<ShellViewModel>()
+        .AddTransient<LoginViewModel>()
+        .AddTransient<HomeViewModel>()
+        .AddTransient<MoreViewModel>();
+}

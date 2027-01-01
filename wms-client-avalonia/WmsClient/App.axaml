@@ -3,13 +3,14 @@
              x:Class="WmsClient.App"
              xmlns:local="using:WmsClient"
              RequestedThemeVariant="Default">
-             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+    <!-- "Default" 跟随系统；运行时由 ThemeService 按用户偏好切换 Light / Dark -->
 
     <Application.DataTemplates>
         <local:ViewLocator/>
     </Application.DataTemplates>
-  
+
     <Application.Styles>
         <FluentTheme />
+        <StyleInclude Source="avares://WmsClient/Themes/Styles.axaml" />
     </Application.Styles>
 </Application>

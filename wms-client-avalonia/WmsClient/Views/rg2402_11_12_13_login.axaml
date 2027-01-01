@@ -1,0 +1,34 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WmsClient.ViewModels"
+             x:Class="WmsClient.Views.LoginView"
+             x:DataType="vm:LoginViewModel">
+  <Panel>
+    <Panel.Background>
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="#0F172A" Offset="0" />
+        <GradientStop Color="#1E3A8A" Offset="1" />
+      </LinearGradientBrush>
+    </Panel.Background>
+
+    <Border Classes="loginCard" Width="390" Padding="34,32" HorizontalAlignment="Center" VerticalAlignment="Center">
+      <StackPanel Spacing="12">
+        <Image Source="/Assets/wms.png" Width="56" Height="56" HorizontalAlignment="Center" />
+        <TextBlock Text="仓库管理系统" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Foreground="{DynamicResource Wms.TextBrush}" />
+        <TextBlock Text="WMS · 客户机/服务器版" Classes="secondary" HorizontalAlignment="Center" Margin="0,0,0,6" />
+
+        <Border Classes="errorBanner" IsVisible="{Binding HasError}" Margin="0,0,0,4">
+          <TextBlock Text="{Binding ErrorMessage}" />
+        </Border>
+
+        <TextBox Text="{Binding Username}" PlaceholderText="用户名" FontSize="14" MinHeight="38" />
+        <!-- Avalonia 12 无独立 PasswordBox，口令掩码由 TextBox.PasswordChar 承担 -->
+        <TextBox Text="{Binding Password}" PasswordChar="●" PlaceholderText="口令" FontSize="14" MinHeight="38" />
+
+        <Button Content="登 录" Classes="accent" Command="{Binding LoginCommand}" IsDefault="True"
+                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" MinHeight="40" Margin="0,6,0,0" />
+        <Button Content="更多" Command="{Binding MoreCommand}" Classes="link" HorizontalAlignment="Center" />
+      </StackPanel>
+    </Border>
+  </Panel>
+</UserControl>

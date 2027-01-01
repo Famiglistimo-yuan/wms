@@ -1,6 +1,11 @@
-﻿namespace WmsClient.ViewModels;
+using WmsClient.Services;
 
-public partial class MainWindowViewModel : ViewModelBase
+namespace WmsClient.ViewModels;
+
+/// <summary>主窗口 VM：顶层页面（登录页 / 主壳）由 NavigationService 持有，窗口只负责渲染。</summary>
+public sealed class MainWindowViewModel : ViewModelBase
 {
-    public string Greeting { get; } = "Welcome to Avalonia!";
+    public MainWindowViewModel(NavigationService navigation) => Navigation = navigation;
+
+    public NavigationService Navigation { get; }
 }

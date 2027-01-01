@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WmsClient.ViewModels"
+             x:Class="WmsClient.Views.ShellView"
+             x:DataType="vm:ShellViewModel">
+
+  <SplitView IsPaneOpen="{Binding IsMenuOpen}" DisplayMode="Inline" OpenPaneLength="232">
+    <SplitView.Pane>
+      <Border Background="{DynamicResource Wms.SidebarBrush}">
+        <DockPanel>
+          <Border DockPanel.Dock="Top" Padding="18,20,16,12">
+            <StackPanel Spacing="4">
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <Image Source="/Assets/wms.png" Width="28" Height="28" />
+                <TextBlock Text="仓库管理系统" FontWeight="SemiBold" FontSize="15"
+                           Foreground="{DynamicResource Wms.SidebarTextBrush}" VerticalAlignment="Center" />
+              </StackPanel>
+              <TextBlock Text="{Binding DisplayName, StringFormat='当前用户：{0}'}" FontSize="12"
+                         Foreground="{DynamicResource Wms.SidebarSectionBrush}" Margin="0,6,0,0" />
+            </StackPanel>
+          </Border>
+
+          <Border DockPanel.Dock="Bottom" Padding="12,10">
+            <StackPanel Spacing="4">
+              <Button Content="更多" Classes="menuItem" Command="{Binding MoreCommand}" />
+              <Button Content="退出登录" Classes="menuItem" Command="{Binding LogoutCommand}" />
+            </StackPanel>
+          </Border>
+
+          <ScrollViewer>
+            <ItemsControl ItemsSource="{Binding Menu}" Margin="12,0,12,8">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:MenuItemViewModel">
+                  <Panel>
+                    <TextBlock Text="{Binding Title}" Classes="sectionHeader" IsVisible="{Binding IsSection}" />
+                    <Button Content="{Binding Title}" Classes="menuItem" Command="{Binding OpenItemCommand}"
+                            IsVisible="{Binding !IsSection}" Margin="0,1" />
+                  </Panel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </SplitView.Pane>
+
+    <SplitView.Content>
+      <DockPanel Background="{DynamicResource Wms.PageBrush}">
+        <Border DockPanel.Dock="Top" Classes="topBar">
+          <DockPanel>
+            <Button DockPanel.Dock="Left" Classes="iconButton" Command="{Binding ToggleMenuCommand}" ToolTip.Tip="收起 / 展开菜单">
+              <Path Data="M3,6 H21 M3,12 H21 M3,18 H21" Stroke="{DynamicResource Wms.TextBrush}"
+                    StrokeThickness="2" StrokeLineCap="Round" Width="18" Height="18" Stretch="Uniform" />
+            </Button>
+            <TextBlock Text="{Binding CurrentTitle}" Classes="pageTitle" VerticalAlignment="Center" />
+          </DockPanel>
+        </Border>
+        <TransitioningContentControl Content="{Binding CurrentPage}" />
+      </DockPanel>
+    </SplitView.Content>
+  </SplitView>
+</UserControl>

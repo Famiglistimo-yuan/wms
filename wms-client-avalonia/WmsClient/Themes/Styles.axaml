@@ -1,0 +1,185 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- 主题调色板：浅色 / 深色各一份，Default 跟随系统时按实际主题取 Light 或 Dark。
+       侧栏固定深色（深蓝灰），内容区随主题。 -->
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="Wms.PageBrush" Color="#F3F4F6" />
+          <SolidColorBrush x:Key="Wms.SurfaceBrush" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Wms.BorderBrush" Color="#E5E7EB" />
+          <SolidColorBrush x:Key="Wms.TextBrush" Color="#111827" />
+          <SolidColorBrush x:Key="Wms.TextSecondaryBrush" Color="#6B7280" />
+          <SolidColorBrush x:Key="Wms.AccentBrush" Color="#2563EB" />
+          <SolidColorBrush x:Key="Wms.AccentHoverBrush" Color="#1D4ED8" />
+          <SolidColorBrush x:Key="Wms.ErrorBgBrush" Color="#FEE2E2" />
+          <SolidColorBrush x:Key="Wms.ErrorTextBrush" Color="#B91C1C" />
+          <SolidColorBrush x:Key="Wms.SuccessBgBrush" Color="#DCFCE7" />
+          <SolidColorBrush x:Key="Wms.SuccessTextBrush" Color="#15803D" />
+          <SolidColorBrush x:Key="Wms.SidebarBrush" Color="#0F172A" />
+          <SolidColorBrush x:Key="Wms.SidebarTextBrush" Color="#CBD5E1" />
+          <SolidColorBrush x:Key="Wms.SidebarSectionBrush" Color="#64748B" />
+          <SolidColorBrush x:Key="Wms.SidebarHoverBrush" Color="#1E293B" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Default">
+          <SolidColorBrush x:Key="Wms.PageBrush" Color="#F3F4F6" />
+          <SolidColorBrush x:Key="Wms.SurfaceBrush" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="Wms.BorderBrush" Color="#E5E7EB" />
+          <SolidColorBrush x:Key="Wms.TextBrush" Color="#111827" />
+          <SolidColorBrush x:Key="Wms.TextSecondaryBrush" Color="#6B7280" />
+          <SolidColorBrush x:Key="Wms.AccentBrush" Color="#2563EB" />
+          <SolidColorBrush x:Key="Wms.AccentHoverBrush" Color="#1D4ED8" />
+          <SolidColorBrush x:Key="Wms.ErrorBgBrush" Color="#FEE2E2" />
+          <SolidColorBrush x:Key="Wms.ErrorTextBrush" Color="#B91C1C" />
+          <SolidColorBrush x:Key="Wms.SuccessBgBrush" Color="#DCFCE7" />
+          <SolidColorBrush x:Key="Wms.SuccessTextBrush" Color="#15803D" />
+          <SolidColorBrush x:Key="Wms.SidebarBrush" Color="#0F172A" />
+          <SolidColorBrush x:Key="Wms.SidebarTextBrush" Color="#CBD5E1" />
+          <SolidColorBrush x:Key="Wms.SidebarSectionBrush" Color="#64748B" />
+          <SolidColorBrush x:Key="Wms.SidebarHoverBrush" Color="#1E293B" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="Wms.PageBrush" Color="#0B1220" />
+          <SolidColorBrush x:Key="Wms.SurfaceBrush" Color="#111827" />
+          <SolidColorBrush x:Key="Wms.BorderBrush" Color="#334155" />
+          <SolidColorBrush x:Key="Wms.TextBrush" Color="#F1F5F9" />
+          <SolidColorBrush x:Key="Wms.TextSecondaryBrush" Color="#94A3B8" />
+          <SolidColorBrush x:Key="Wms.AccentBrush" Color="#3B82F6" />
+          <SolidColorBrush x:Key="Wms.AccentHoverBrush" Color="#60A5FA" />
+          <SolidColorBrush x:Key="Wms.ErrorBgBrush" Color="#450A0A" />
+          <SolidColorBrush x:Key="Wms.ErrorTextBrush" Color="#FCA5A5" />
+          <SolidColorBrush x:Key="Wms.SuccessBgBrush" Color="#052E16" />
+          <SolidColorBrush x:Key="Wms.SuccessTextBrush" Color="#86EFAC" />
+          <SolidColorBrush x:Key="Wms.SidebarBrush" Color="#0F172A" />
+          <SolidColorBrush x:Key="Wms.SidebarTextBrush" Color="#CBD5E1" />
+          <SolidColorBrush x:Key="Wms.SidebarSectionBrush" Color="#64748B" />
+          <SolidColorBrush x:Key="Wms.SidebarHoverBrush" Color="#1E293B" />
+        </ResourceDictionary>
+
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <!-- 侧栏菜单项：扁平、左对齐、圆角悬停 -->
+  <Style Selector="Button.menuItem">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.SidebarTextBrush}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Padding" Value="12,9" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="MinHeight" Value="38" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+  <Style Selector="Button.menuItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Wms.SidebarHoverBrush}" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="Button.menuItem:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Wms.SidebarHoverBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.sectionHeader">
+    <Setter Property="Foreground" Value="{DynamicResource Wms.SidebarSectionBrush}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Margin" Value="12,14,0,4" />
+  </Style>
+
+  <!-- 顶栏图标按钮（汉堡菜单） -->
+  <Style Selector="Button.iconButton">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="10" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="MinWidth" Value="40" />
+    <Setter Property="MinHeight" Value="40" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.topBar">
+    <Setter Property="Background" Value="{DynamicResource Wms.SurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Wms.BorderBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="MinHeight" Value="56" />
+  </Style>
+
+  <!-- 内容卡片 -->
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{DynamicResource Wms.SurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Wms.BorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="20" />
+  </Style>
+
+  <Style Selector="TextBlock.pageTitle">
+    <Setter Property="FontSize" Value="18" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.TextBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.secondary">
+    <Setter Property="Foreground" Value="{DynamicResource Wms.TextSecondaryBrush}" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+
+  <!-- 强调色按钮（登录等主操作） -->
+  <Style Selector="Button.accent">
+    <Setter Property="Background" Value="{DynamicResource Wms.AccentBrush}" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="CornerRadius" Value="6" />
+  </Style>
+  <Style Selector="Button.accent:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Wms.AccentHoverBrush}" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="Button.accent:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Wms.AccentHoverBrush}" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+
+  <!-- 文字链接风格按钮 -->
+  <Style Selector="Button.link">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.TextSecondaryBrush}" />
+    <Setter Property="Padding" Value="8,2" />
+    <Setter Property="CornerRadius" Value="4" />
+  </Style>
+
+  <!-- 登录卡片与提示横幅 -->
+  <Style Selector="Border.loginCard">
+    <Setter Property="Background" Value="{DynamicResource Wms.SurfaceBrush}" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="BoxShadow" Value="0 24 64 0 #66000000" />
+  </Style>
+  <Style Selector="Border.errorBanner">
+    <Setter Property="Background" Value="{DynamicResource Wms.ErrorBgBrush}" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="10,8" />
+  </Style>
+  <Style Selector="Border.errorBanner > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Wms.ErrorTextBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="Border.successBanner">
+    <Setter Property="Background" Value="{DynamicResource Wms.SuccessBgBrush}" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="10,8" />
+  </Style>
+  <Style Selector="Border.successBanner > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Wms.SuccessTextBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+
+  <!-- 表单标签 -->
+  <Style Selector="TextBlock.formLabel">
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+</Styles>

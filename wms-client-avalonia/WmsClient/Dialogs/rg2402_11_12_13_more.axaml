@@ -1,0 +1,34 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:WmsClient.ViewModels"
+        x:Class="WmsClient.Dialogs.MoreWindow"
+        x:DataType="vm:MoreViewModel"
+        Title="更多" Icon="/Assets/wms.png"
+        Width="480" SizeToContent="Height" CanResize="False" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="24" Spacing="14">
+    <TextBlock Text="关于 WMS" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource Wms.TextBrush}" />
+
+    <Grid ColumnDefinitions="88,*" RowDefinitions="Auto,Auto,Auto,Auto">
+      <TextBlock Grid.Row="0" Grid.Column="0" Text="当前版本" Classes="secondary formLabel" />
+      <TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Center">
+        <Run Text="Avalonia 版 v" /><Run Text="{Binding Version}" />
+      </TextBlock>
+
+      <TextBlock Grid.Row="1" Grid.Column="0" Text="项目主页" Classes="secondary formLabel" Margin="0,10,12,0" />
+      <Button Grid.Row="1" Grid.Column="1" Content="前往 GitHub ↗" Command="{Binding OpenGitHubCommand}"
+              HorizontalAlignment="Left" Margin="0,10,0,0" />
+
+      <TextBlock Grid.Row="2" Grid.Column="0" Text="服务器" Classes="secondary formLabel" Margin="0,10,12,0" />
+      <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="10" Margin="0,10,0,0">
+        <Button Content="测试连接" Command="{Binding PingCommand}" />
+        <TextBlock Text="{Binding PingStatus}" Classes="secondary" VerticalAlignment="Center" />
+        <TextBlock Text="{Binding ServerUrl}" Classes="secondary" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+      </StackPanel>
+
+      <TextBlock Grid.Row="3" Grid.Column="0" Text="主题" Classes="secondary formLabel" Margin="0,10,12,0" />
+      <Button Grid.Row="3" Grid.Column="1" Content="{Binding Theme.ToggleLabel}" Command="{Binding ToggleThemeCommand}"
+              HorizontalAlignment="Left" Margin="0,10,0,0" />
+    </Grid>
+  </StackPanel>
+</Window>

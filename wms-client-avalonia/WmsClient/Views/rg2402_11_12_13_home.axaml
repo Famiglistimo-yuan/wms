@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WmsClient.ViewModels"
+             x:Class="WmsClient.Views.HomeView"
+             x:DataType="vm:HomeViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="16" MaxWidth="760" HorizontalAlignment="Left">
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Text="{Binding Greeting}" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource Wms.TextBrush}" />
+          <TextBlock Classes="secondary" TextWrapping="Wrap"
+                     Text="从左侧菜单进入各功能。「更多」里可以查看版本、测试服务端连通性和切换深浅色主题。" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
