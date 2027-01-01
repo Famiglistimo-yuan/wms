@@ -4,7 +4,7 @@
 
 ## 项目概述
 
-仓库管理系统（C/S 架构）：JavaFX 21 桌面客户端 + Spring Boot 4.0.8 REST 服务端 + MySQL 8 + MyBatis-Plus 3.5.17。四 Maven 模块：
+仓库管理系统（C/S 架构）：JavaFX 21 桌面客户端 + Spring Boot 4.0.8 REST 服务端 + MySQL 8 + MyBatis-Plus 3.5.17。四 Maven 模块，外加一个独立的 .NET 第二客户端：
 
 | 模块 | 职责 |
 |------|------|
@@ -12,6 +12,7 @@
 | `wms-server` | Spring Boot 服务端（REST API，内嵌 Tomcat，端口 8080） |
 | `wms-client` | JavaFX 客户端（FXML + Controller，classpath 项目，无 module-info.java） |
 | `wms-updater` | 独立升级器（纯 JDK + Swing：下载、MD5 校验、原子替换主 jar 并重启主程序，无 JavaFX 依赖） |
+| `wms-client-avalonia` | 第二客户端：Avalonia 12 / .NET 10 MVVM 重写版，复用同一 REST API；不入 Maven 反应堆，与 JavaFX 客户端并存（ADR-012） |
 
 ## 常用命令
 
@@ -20,6 +21,8 @@
 ./mvnw -pl wms-server -am spring-boot:run   # 启动服务端（根目录执行，-am 连带 wms-common）
 ./mvnw -pl wms-common install -DskipTests   # 前置：改过 wms-common 后须重装，否则 client 从 .m2 加载过期 jar
 ./mvnw -f wms-client/pom.xml javafx:run      # 启动客户端（须以 client 为当前项目，根目录下 javafx: 前缀解析不到插件）
+dotnet build wms-client-avalonia/WmsClient.sln      # Avalonia 客户端构建验证（改完该模块必须跑）
+dotnet run --project wms-client-avalonia/WmsClient  # 启动 Avalonia 客户端（服务端同样先起）
 ```
 
 ## 代码规则（强制）
@@ -27,6 +30,7 @@
 - **服务端分层**：Controller（校验+DTO 转换）→ Service（业务）→ Mapper（持久化），禁止跨层调用、禁止 Controller 写 SQL
 - **客户端禁止任何 JDBC/数据库访问**：数据一律走 HTTP 调 server
 - **JavaFX 线程规则**：HTTP 请求放后台 Task，UI 更新必须 `Platform.runLater`
+- **Avalonia 线程规则**：HTTP 一律 async/await、不得阻塞 UI 线程；绑定属性与集合在 UI 线程更新
 - **Lombok**：用法与禁用清单见 docs/CONTRIBUTING.md §3.5（`@Data` 不上 Entity/Controller/Service/Mapper）
 - **REST 路径、错误码、分页/时间格式**：一律以 docs/TECHNICAL_DESIGN.md §6 为准，不得私造
 - **命名前缀**：前缀为 `rg2402_11_12_13_`（实体 `@TableName` 直书完整表名——MP table-prefix 对显式 @TableName 不生效，项目不配置）——数据表/存储过程名直接拼前缀；「程序名」以 FXML 视图文件名承载（docs/CONTRIBUTING.md §5.1），Java 类名不加前缀

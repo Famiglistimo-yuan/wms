@@ -87,6 +87,7 @@
 |------|------|------|------|
 | 客户端 UI | JavaFX | 21.0.x（LTS） | Maven 依赖引入，无需单独安装 SDK |
 | 客户端 UI 组件库 | vfx | 1.4.0 | VStage/VScene 骨架＋深色主题＋抽屉菜单（ADR-010）；传递引入 jnativehook、io.vproxy:commons |
+| 第二客户端 UI | Avalonia | 12.0.x（LTS） | .NET 10 + CommunityToolkit.Mvvm，复用同一 REST API，详见 ADR-012 |
 | 客户端 HTTP | java.net.http.HttpClient | JDK 内置 | 无第三方依赖 |
 | JSON 序列化 | Jackson | 3.x | Spring Boot 4 默认（包名 `tools.jackson`，annotations 仍为 `com.fasterxml`）；客户端服务端同库，DTO 结构两端一致 |
 | 服务端框架 | Spring Boot | 4.0.8 | 内嵌 Tomcat 10.1，JDK 21 基线（IDEA 向导无 3.x 可选故上调 4.0.8；MyBatis-Plus/JJWT 配套可用） |
@@ -277,6 +278,23 @@
 - **决策**：方案 A——服务端持有 RSA-2048 密钥对（`RsaKeyHolder`），公钥经 `GET /api/auth/public-key` 动态下发（JWT 白名单放行），客户端缓存（`RsaClient` volatile 单例）后以 `RSA/ECB/OAEPWithSHA-256AndMGF1Padding` 加密口令，置于 `LoginRequest.encryptedPassword` 传输；服务端私钥解密后走原 BCrypt 校验链路。明文 `password` 字段保留作开发联调回退（服务端 log.warn）。
 - **理由**：口令是唯一必须字段级加密的数据（业务数据有 JWT + 分页脱敏即可）；2048 位 OAEP 单次明文上限 190 字节装口令绰绰有余，无需 AES 信封；公钥动态下发使服务端换钥无需重发客户端（优于 §7.6 原「公钥内置客户端」设想）；零依赖零部署变化，课程环境即刻可演示。
 - **后果**：`LoginRequest` 增 `encryptedPassword` 字段、`password` 去 `@NotBlank`（两者至少一个非空的校验收敛至 `AuthService.resolvePassword`）；开发模式未配 `wms.rsa.private-key-base64` 时每次重启临时生成密钥（客户端下次登录自动重拉）；生产从 PKCS#8 Base64 私钥加载、公钥由私钥 modulus + e=65537 推导；HTTP 下公钥下发存在中间人替换风险（可选加固：客户端固化公钥指纹比对）；应用层加密是 defense-in-depth，不替代 HTTPS——生产部署仍建议启用 SSL（§7.6）；§6.2 接口清单与 §7.6 已同步更新。
+
+### ADR-012：第二客户端采用 Avalonia（.NET）并行重写
+
+- **状态**：已采纳（`feature/avalonia-client` 分支开发；JavaFX 客户端与 ADR-001 决策不变）
+- **上下文**：课程答辩已结束，项目转入个人完善与学习。JavaFX 客户端功能完整但界面观感有上限（ADR-001 后果条已预期），希望以现代 XAML 框架重写一遍客户端作为学习与对比。约束：不得影响既有 JavaFX 客户端与服务端。
+- **候选方案对比**：
+
+| 维度 | A Avalonia 并行第二客户端（已选） | B 继续打磨 JavaFX（CSS/vfx） | C 替换 JavaFX 客户端 |
+|------|------|------|------|
+| 对现有交付物的影响 | 零（独立目录、服务端零改动） | 零 | 高（升级器、打包脚本全部重做） |
+| 学习价值 | 高（.NET + XAML + MVVM） | 低 | 高 |
+| 界面观感上限 | 高（Fluent 主题、实时深浅色、动画） | 中 | 高 |
+| 工作量 | 重写约 4.5k 行客户端 | 小 | 中（在 A 之上再去掉 JavaFX） |
+
+- **决策**：在 `wms-client-avalonia/` 新建 .NET 10 + Avalonia 12（LTS）解决方案，以 MVVM（CommunityToolkit.Mvvm）重写全部 11 个视图与导航壳，作为与 JavaFX 并存的第二客户端；服务端、`wms-common`、JavaFX 客户端一行不改。
+- **理由**：客户端本就是纯 HTTP 消费者（ADR-002/003/005），接口契约（`Result` 信封、JWT、RSA 公钥下发、文件下载）与语言无关，是零成本复用的前提；并行而非替换，既保留已验证的 FR-6 升级链路，又把新框架的风险完全隔离在新目录。
+- **后果**：该目录不进 Maven 反应堆，`./mvnw` 构建与 CI 不受影响；数据契约在 C# 侧手写镜像（`Contracts/`），服务端接口变更须同步两份；三个校验正则原样复用（均为显式字符类，无方言差异）；RSA 用 `System.Security.Cryptography` 的 OAEP-SHA256 + MGF1-SHA256，与 `RsaUtil` 参数一致；FR-6 自动升级在 Avalonia 版只做「检查并提示」——现有升级链路只认 jar + MD5，.NET 产物的升级方案另行设计；线程规则为 async/await 不阻塞 UI 线程（替代 `Platform.runLater`）；`CONTRIBUTING` scope 清单新增 `avalonia`。
 
 ## 5. 数据库设计
 
