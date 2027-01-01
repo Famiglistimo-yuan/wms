@@ -63,6 +63,10 @@ public sealed partial class ShellViewModel : ViewModelBase
                 () => OpenPanel<PersonManageViewModel>(), "menu.person.view", "menu.person.add", "menu.person.edit", "menu.person.delete"),
             MenuItemViewModel.Item("物料档案管理",
                 () => OpenPanel<MaterialManageViewModel>(), "menu.material.view", "menu.material.add", "menu.material.edit", "menu.material.delete"),
+            MenuItemViewModel.Section("进出仓"),
+            MenuItemViewModel.Item("进仓录入", () => OpenPanel<StockInViewModel>(), "menu.stock.in"),
+            MenuItemViewModel.Item("出仓录入", () => OpenPanel<StockOutViewModel>(), "menu.stock.out"),
+            MenuItemViewModel.Item("单据查询", () => OpenPanel<StockOrderQueryViewModel>(), "menu.stock.query"),
         ];
     }
 

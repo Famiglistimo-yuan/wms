@@ -110,6 +110,52 @@ public class SnapshotTests
         });
     }
 
+    [Fact]
+    public void Render_StockOut_WithSelection()
+    {
+        Headless.Run(() =>
+        {
+            var provider = NewProvider();
+            var vm = provider.GetRequiredService<StockOutViewModel>();
+            var rows = new List<StockIoRow>
+            {
+                new(new Contracts.MaterialVO { Id = 1, MaterialCode = "M001", Name = "六角螺栓 M8", Spec = "M8×30", Unit = "盒", Stock = 12 }),
+                new(new Contracts.MaterialVO { Id = 2, MaterialCode = "M002", Name = "角钢", Spec = "L50×5", Unit = "公斤", Stock = 800.5m }),
+                new(new Contracts.MaterialVO { Id = 3, MaterialCode = "M003", Name = "润滑油", Spec = "5W-30 4L", Unit = "升", Stock = 36 }),
+            };
+            // 选中两行并填数量：其中一行数量超过库存，预览应给出预警
+            rows[0].IsSelected = true; rows[0].QuantityText = "20";
+            rows[1].IsSelected = true; rows[1].QuantityText = "12.5";
+            vm.Rows = new System.Collections.ObjectModel.ObservableCollection<StockIoRow>(rows);
+            vm.Pager.Total = 53;
+            vm.PreviewText = "已勾 2 条 · 合计 32.5  [库存不足：M001]";
+            vm.StatusMessage = "共 53 条物料，勾选并填写数量后提交";
+            vm.Handlers = new([new Contracts.PersonOptionVO { Id = 7, PersonCode = "P003", RealName = "王五" }]);
+            Snap(new StockOutView { DataContext = vm }, 1000, 680, "07-stock-out.png");
+        });
+    }
+
+    [Fact]
+    public void Render_OrderDetailDialog()
+    {
+        Headless.Run(() =>
+        {
+            var vm = new OrderDetailViewModel(new Contracts.OrderDetailVO
+            {
+                Order = new Contracts.OrderVO { OrderNo = "OUT20260101007", OrderType = "OUT", OrderDate = "2026-01-01", OperatorName = "管理员", HandlerName = "王五", Remark = "车间领用" },
+                Items =
+                [
+                    new Contracts.OrderItemVO { MaterialCode = "M001", MaterialName = "六角螺栓 M8", Spec = "M8×30", Unit = "盒", Quantity = 2 },
+                    new Contracts.OrderItemVO { MaterialCode = "M002", MaterialName = "角钢", Spec = "L50×5", Unit = "公斤", Quantity = 12.5m },
+                ],
+            });
+            var dialog = new Dialogs.OrderDetailDialog { DataContext = vm };
+            dialog.Show();
+            Save(dialog.CaptureRenderedFrame(), "08-order-detail.png");
+            dialog.Close();
+        });
+    }
+
     private static IServiceProvider NewProvider()
     {
         var dir = Path.Combine(Path.GetTempPath(), "wms-tests-" + Guid.NewGuid().ToString("N"));

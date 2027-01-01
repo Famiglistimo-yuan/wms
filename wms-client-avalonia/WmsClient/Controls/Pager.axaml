@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WmsClient.ViewModels"
+             x:Class="WmsClient.Controls.PagerControl"
+             x:DataType="vm:Pager">
+  <!-- DataContext = ViewModels.Pager；用法：<controls:PagerControl DataContext="{Binding Pager}" /> -->
+  <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+    <TextBlock VerticalAlignment="Center" Classes="secondary">
+      <Run Text="第 " /><Run Text="{Binding Page}" /><Run Text=" / " /><Run Text="{Binding TotalPages}" /><Run Text=" 页 · 共 " /><Run Text="{Binding Total}" /><Run Text=" 条" />
+    </TextBlock>
+    <TextBlock Text="每页" VerticalAlignment="Center" Classes="secondary" Margin="12,0,0,0" />
+    <ComboBox ItemsSource="{Binding PageSizeOptions}" SelectedItem="{Binding PageSize}" MinWidth="72" VerticalAlignment="Center" />
+    <Button Content="上一页" Command="{Binding GoPrevCommand}" Classes="toolbar" />
+    <Button Content="下一页" Command="{Binding GoNextCommand}" Classes="toolbar" />
+    <TextBox Text="{Binding JumpText}" Width="56" MinHeight="34" KeyDown="OnJumpKeyDown" MaxLength="6" />
+    <Button Content="跳转" Command="{Binding JumpCommand}" Classes="toolbar" />
+  </StackPanel>
+</UserControl>

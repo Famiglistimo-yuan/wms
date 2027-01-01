@@ -24,5 +24,8 @@ public static class AppServices
         .AddTransient<PersonManageViewModel>()
         .AddTransient<PersonEditViewModel>()
         .AddTransient<MaterialManageViewModel>()
-        .AddTransient<MaterialEditViewModel>();
+        .AddTransient<MaterialEditViewModel>()
+        .AddTransient<StockInViewModel>()
+        .AddTransient<StockOutViewModel>()
+        .AddTransient<StockOrderQueryViewModel>();
 }

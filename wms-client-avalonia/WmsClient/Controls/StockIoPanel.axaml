@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WmsClient.ViewModels"
+             xmlns:controls="using:WmsClient.Controls"
+             xmlns:contracts="using:WmsClient.Contracts"
+             x:Class="WmsClient.Controls.StockIoPanel"
+             x:DataType="vm:StockIoViewModel">
+  <!-- 进仓 / 出仓录入共用面板；DataContext 为 StockInViewModel 或 StockOutViewModel -->
+  <DockPanel Margin="16">
+    <Border DockPanel.Dock="Top" Classes="toolbar">
+      <StackPanel Spacing="10">
+        <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto,*">
+          <TextBox Grid.Column="0" Classes="search" Text="{Binding Keyword}" PlaceholderText="物料代码 / 名称 / 规格" HorizontalAlignment="Stretch" />
+          <Button Grid.Column="1" Classes="toolbar" Content="查询 / 刷新" Command="{Binding ReloadCommand}" IsDefault="True" Margin="8,0,0,0" />
+          <TextBlock Grid.Column="2" Text="经手人" Classes="formLabel" Margin="20,0,8,0" Foreground="{DynamicResource Wms.TextBrush}" />
+          <ComboBox Grid.Column="3" ItemsSource="{Binding Handlers}" SelectedItem="{Binding SelectedHandler}" MinWidth="170" MinHeight="34">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="contracts:PersonOptionVO">
+                <TextBlock Text="{Binding Label}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <TextBlock Grid.Column="4" Text="日期" Classes="formLabel" Margin="20,0,8,0" Foreground="{DynamicResource Wms.TextBrush}" />
+          <DatePicker Grid.Column="5" SelectedDate="{Binding OrderDate}" VerticalAlignment="Center" MinWidth="160" HorizontalAlignment="Left" />
+        </Grid>
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <TextBlock Grid.Column="0" Text="备注" Classes="formLabel" Margin="0,0,8,0" Foreground="{DynamicResource Wms.TextBrush}" />
+          <TextBox Grid.Column="1" Text="{Binding Remark}" MinHeight="34" MaxLength="500" />
+          <Button Grid.Column="2" Classes="accent toolbar" Content="{Binding SubmitLabel}" Command="{Binding SubmitCommand}" Margin="12,0,0,0" />
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Classes="statusBar">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
+          <TextBlock Text="{Binding PreviewText}" FontWeight="SemiBold" Foreground="{DynamicResource Wms.AccentBrush}" TextWrapping="Wrap" />
+          <TextBlock Text="{Binding StatusMessage}" Classes="secondary" TextWrapping="Wrap" />
+        </StackPanel>
+        <controls:PagerControl Grid.Column="1" DataContext="{Binding Pager}" VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+
+    <Border Classes="tableCard">
+      <Panel>
+        <!-- 勾选与数量用模板列直接放可交互控件，不需要进入单元格编辑态 -->
+        <DataGrid x:Name="Grid" x:DataType="vm:StockIoViewModel"
+                  ItemsSource="{Binding Rows}" IsReadOnly="True" SelectionMode="Single"
+                  HeadersVisibility="Column" CanUserReorderColumns="False">
+          <DataGrid.Columns>
+            <DataGridTemplateColumn x:DataType="vm:StockIoRow" Header="选择" Width="56">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate x:DataType="vm:StockIoRow">
+                  <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTextColumn x:DataType="vm:StockIoRow" Header="物料代码" Binding="{Binding MaterialCode}" Width="130" />
+            <DataGridTextColumn x:DataType="vm:StockIoRow" Header="名称" Binding="{Binding Name}" Width="160" />
+            <DataGridTextColumn x:DataType="vm:StockIoRow" Header="规格型号" Binding="{Binding Spec}" Width="130" />
+            <DataGridTextColumn x:DataType="vm:StockIoRow" Header="单位" Binding="{Binding Unit}" Width="70" />
+            <DataGridTextColumn x:DataType="vm:StockIoRow" Header="当前库存" Binding="{Binding StockStr}" Width="100" />
+            <DataGridTemplateColumn x:DataType="vm:StockIoRow" Header="数量" Width="130">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate x:DataType="vm:StockIoRow">
+                  <TextBox Text="{Binding QuantityText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                           MinHeight="30" Margin="2" PlaceholderText="0" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+          </DataGrid.Columns>
+        </DataGrid>
+        <controls:ListStateOverlay State="{Binding State}" Message="{Binding Placeholder}" />
+      </Panel>
+    </Border>
+  </DockPanel>
+</UserControl>
