@@ -15,7 +15,8 @@ public sealed class OrderRow(OrderVO vo)
 
     public long Id => Vo.Id;
     public string OrderNo => Vo.OrderNo ?? "";
-    public string TypeLabel => Vo.OrderType == "IN" ? "进仓" : "出仓";
+    public bool IsInbound => Vo.OrderType == "IN";
+    public string TypeLabel => IsInbound ? "进仓" : "出仓";
     public string OrderDate => Vo.OrderDate ?? "";
     public string OperatorName => Vo.OperatorName ?? "";
     public string HandlerName => Vo.HandlerName ?? "";

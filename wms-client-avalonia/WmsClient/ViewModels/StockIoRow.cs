@@ -18,16 +18,22 @@ public sealed partial class StockIoRow(MaterialVO vo) : ObservableObject
     public decimal Stock => Vo.Stock;
     public string StockStr => Format.Decimal(Vo.Stock);
 
+    /// <summary>明细列表里显示用的「代码 名称」。</summary>
+    public string Label => $"{MaterialCode} {Name}";
+
     [ObservableProperty] private bool _isSelected;
 
     [ObservableProperty] private string _quantityText = "";
 
-    /// <summary>勾选或数量变化，页面据此刷新整单预览。</summary>
-    public event Action? Changed;
+    /// <summary>勾选变化：页面据此维护「当前单据」的明细列表。</summary>
+    public event Action<StockIoRow>? SelectionChanged;
 
-    partial void OnIsSelectedChanged(bool value) => Changed?.Invoke();
+    /// <summary>数量变化：页面据此重算合计与库存预警。</summary>
+    public event Action<StockIoRow>? QuantityChanged;
 
-    partial void OnQuantityTextChanged(string value) => Changed?.Invoke();
+    partial void OnIsSelectedChanged(bool value) => SelectionChanged?.Invoke(this);
+
+    partial void OnQuantityTextChanged(string value) => QuantityChanged?.Invoke(this);
 
     /// <summary>解析数量输入；空白或非法返回 null。</summary>
     public decimal? ParsedQuantity() =>

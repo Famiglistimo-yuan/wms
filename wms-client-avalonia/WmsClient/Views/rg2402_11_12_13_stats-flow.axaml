@@ -7,30 +7,89 @@
   <DockPanel Margin="16">
     <Border DockPanel.Dock="Top" Classes="toolbar">
       <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto">
-        <TextBlock Grid.Column="0" Text="起始日期" Classes="formLabel" Margin="0,0,8,0" Foreground="{DynamicResource Wms.TextBrush}" />
+        <TextBlock Grid.Column="0" Text="起始日期" Classes="formLabel" Margin="0,0,8,0" />
         <DatePicker Grid.Column="1" SelectedDate="{Binding From}" VerticalAlignment="Center" />
-        <TextBlock Grid.Column="2" Text="截止日期" Classes="formLabel" Margin="16,0,8,0" Foreground="{DynamicResource Wms.TextBrush}" />
+        <TextBlock Grid.Column="2" Text="截止日期" Classes="formLabel" Margin="16,0,8,0" />
         <DatePicker Grid.Column="3" SelectedDate="{Binding To}" VerticalAlignment="Center" />
         <TextBlock Grid.Column="4" Text="{Binding StatusMessage}" Classes="secondary" Margin="16,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap" />
-        <Button Grid.Column="5" Classes="accent toolbar" Content="统计" Command="{Binding QueryCommand}" IsDefault="True" />
+        <Button Grid.Column="5" Classes="primary" Command="{Binding QueryCommand}" IsDefault="True">
+          <StackPanel Orientation="Horizontal">
+            <controls:Icon Data="{StaticResource Icon.Chart}" Size="15" />
+            <TextBlock Text="统计" Margin="6,0,0,0" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
       </Grid>
     </Border>
 
-    <Border DockPanel.Dock="Bottom" Classes="statusBar">
-      <TextBlock Text="{Binding MinFlowText}" Classes="secondary" TextWrapping="Wrap" />
-    </Border>
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="0,12,0,0" RowSpacing="12">
+      <!-- KPI -->
+      <Grid Grid.Row="0" ColumnDefinitions="*,*,*,2*">
+        <Border Grid.Column="0" Classes="card kpi" Margin="0,0,12,0">
+          <StackPanel Spacing="4">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <controls:Icon Data="{StaticResource Icon.StockIn}" Size="15" Foreground="{DynamicResource Wms.InfoBrush}" />
+              <TextBlock Text="区间进仓合计" Classes="caption" VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock Text="{Binding TotalIn}" Classes="kpiValue" Foreground="{DynamicResource Wms.InfoBrush}" />
+            <TextBlock Text="{Binding RangeText}" Classes="caption" />
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Classes="card kpi" Margin="0,0,12,0">
+          <StackPanel Spacing="4">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <controls:Icon Data="{StaticResource Icon.StockOut}" Size="15" Foreground="{DynamicResource Wms.WarningBrush}" />
+              <TextBlock Text="区间出仓合计" Classes="caption" VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock Text="{Binding TotalOut}" Classes="kpiValue" Foreground="{DynamicResource Wms.WarningBrush}" />
+            <TextBlock Text="进仓减出仓为净增减" Classes="caption" />
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="2" Classes="card kpi" Margin="0,0,12,0">
+          <StackPanel Spacing="4">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <controls:Icon Data="{StaticResource Icon.Package}" Size="15" Foreground="{DynamicResource Wms.Brand}" />
+              <TextBlock Text="有流量的物料" Classes="caption" VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock Text="{Binding Items.Count}" Classes="kpiValue" />
+            <TextBlock Text="含零流动的呆滞物料" Classes="caption" />
+          </StackPanel>
+        </Border>
+        <!-- 流动量最小：紧凑卡片 -->
+        <Border Grid.Column="3" Classes="card kpi">
+          <StackPanel Spacing="6">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <controls:Icon Data="{StaticResource Icon.TrendingDown}" Size="15" Foreground="{DynamicResource Wms.DangerBrush}" />
+              <TextBlock Text="{Binding MinFlowCaption}" Classes="caption" VerticalAlignment="Center" FontWeight="SemiBold" />
+            </StackPanel>
+            <ScrollViewer MaxHeight="72">
+              <ItemsControl ItemsSource="{Binding MinFlowItems}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:MinFlowRow">
+                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,1">
+                      <TextBlock Grid.Column="0" Text="{Binding MaterialCode}" Classes="num" Foreground="{DynamicResource Wms.Text2Brush}" Margin="0,0,8,0" />
+                      <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Grid.Column="2" Classes="secondary"><Run Text="进 " /><Run Text="{Binding In}" /><Run Text=" · 出 " /><Run Text="{Binding Out}" /><Run Text=" · 合计 " /><Run Text="{Binding Total}" /><Run Text=" " /><Run Text="{Binding Unit}" /></TextBlock>
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </StackPanel>
+        </Border>
+      </Grid>
 
-    <Grid RowDefinitions="*,Auto" Margin="0,12,0,0" RowSpacing="12">
-      <Border Grid.Row="0" Classes="card" Padding="8" MinHeight="230">
+      <!-- 图表 -->
+      <Border Grid.Row="1" Classes="card" Padding="8" MinHeight="240">
         <Panel>
           <controls:BarChart Items="{Binding ChartItems}" SeriesAName="进仓数量" SeriesBName="出仓数量" />
           <controls:ListStateOverlay State="{Binding OverlayState}" Message="{Binding Placeholder}" />
         </Panel>
       </Border>
 
-      <Border Grid.Row="1" Classes="tableCard" MaxHeight="200">
+      <!-- 完整数据 -->
+      <Border Grid.Row="3" Classes="tableCard" MaxHeight="220">
         <DataGrid ItemsSource="{Binding Items}" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column"
-                  CanUserReorderColumns="False" MaxHeight="184">
+                  CanUserReorderColumns="False" MaxHeight="220">
           <DataGrid.Columns>
             <DataGridTextColumn x:DataType="vm:FlowRow" Header="物料代码" Binding="{Binding MaterialCode}" Width="130" />
             <DataGridTextColumn x:DataType="vm:FlowRow" Header="名称" Binding="{Binding Name}" Width="160" />

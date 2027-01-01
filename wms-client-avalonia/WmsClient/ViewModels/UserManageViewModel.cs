@@ -20,9 +20,15 @@ public sealed partial class UserRow(UserVO vo) : ObservableObject
 
     [ObservableProperty] private int _status = vo.Status;
 
-    public string StatusText => Status == 1 ? "启用" : "停用";
+    public bool IsActive => Status == 1;
 
-    partial void OnStatusChanged(int value) => OnPropertyChanged(nameof(StatusText));
+    public string StatusText => IsActive ? "启用" : "停用";
+
+    partial void OnStatusChanged(int value)
+    {
+        OnPropertyChanged(nameof(StatusText));
+        OnPropertyChanged(nameof(IsActive));
+    }
 }
 
 /// <summary>用户管理（FR-4-6 入口）：列表 + 新增 / 启停用 / 改口令 / 删除。服务端：/api/users。</summary>

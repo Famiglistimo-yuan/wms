@@ -91,7 +91,8 @@ public class SnapshotTests
         rows[1].IsSelected = true; rows[1].QuantityText = "12.5";
         vm.Rows = new System.Collections.ObjectModel.ObservableCollection<StockIoRow>(rows);
         vm.Pager.Total = 53;
-        vm.PreviewText = "已勾 2 条 · 合计 32.5  [库存不足：M001]";
+        vm.SelectedRows.Add(rows[0]); vm.SelectedRows.Add(rows[1]);
+        vm.SelectedCount = 2; vm.SummaryText = "32.5"; vm.WarningText = "库存不足：M001";
         vm.StatusMessage = "共 53 条物料，勾选并填写数量后提交";
         vm.Handlers = new([new Contracts.PersonOptionVO { Id = 7, PersonCode = "P003", RealName = "王五" }]);
         SnapBoth(() => new StockOutView { DataContext = vm }, "07-stock-out");
@@ -159,7 +160,10 @@ public class SnapshotTests
         stats = stats.OrderByDescending(s => s.TotalFlow).ToList();
         vm.ChartItems = stats.Take(StatsFlowViewModel.MaxChartItems).Select(i => new BarChartItem($"{i.MaterialCode} {i.Name}", i.InQty, i.OutQty)).ToList();
         vm.Items = new(stats.Select(i => new FlowRow(i)));
-        vm.MinFlowText = "流动量最小的物料：M900 呆滞件（进仓 1，出仓 0，合计 1 件）";
+        vm.TotalIn = stats.Sum(x => x.InQty).ToString(); vm.TotalOut = stats.Sum(x => x.OutQty).ToString();
+        vm.RangeText = "1 月 1 日 — 1 月 1 日";
+        vm.MinFlowItems = new(stats.Where(x => x.MaterialCode == "M900").Select(i => new MinFlowRow(i)));
+        vm.MinFlowCount = 1; vm.MinFlowCaption = "流动量最小的物料";
         vm.StatusMessage = "共 15 种物料";
         SnapBoth(() => new StatsFlowView { DataContext = vm }, "10-stats-flow");
     });

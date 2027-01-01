@@ -90,14 +90,20 @@ public sealed class BarChart : Control
         var top = NiceCeiling(max);
         if (top <= 0) top = 1;
 
-        // 网格与刻度
-        for (var g = 0; g <= 4; g++)
+        // 网格与刻度：小数值用整数刻度，大数值四等分
+        var divisions = top <= 5 ? (int)top : 4;
+        if (divisions < 1) divisions = 1;
+        for (var g = 0; g <= divisions; g++)
         {
-            var y = plot.Bottom - plot.Height * g / 4;
+            var y = plot.Bottom - plot.Height * g / divisions;
             context.DrawLine(new Pen(GridBrush, g == 0 ? 1 : 0.5), new Point(plot.Left, y), new Point(plot.Right, y));
-            var label = FormatTick(top * g / 4) + Unit;
+            var label = FormatTick(top * g / divisions) + Unit;
             DrawText(context, label, plot.Left - 8, y, 11, TextBrush, right: true, vcenter: true);
         }
+
+        // 全部为 0：柱子不可见，给出明确提示
+        if (max <= 0)
+            DrawText(context, "区间内无进出仓流量", plot.Center.X, plot.Center.Y, 14, TextBrush, center: true);
 
         // 柱：每组两个
         var groupWidth = plot.Width / items.Count;
@@ -150,5 +156,5 @@ public sealed class BarChart : Control
     }
 
     private static string FormatTick(decimal value) =>
-        value == decimal.Truncate(value) ? ((long)value).ToString(CultureInfo.InvariantCulture) : value.ToString("0.#", CultureInfo.InvariantCulture);
+        value == decimal.Truncate(value) ? ((long)value).ToString(CultureInfo.InvariantCulture) : value.ToString("0.###", CultureInfo.InvariantCulture);
 }

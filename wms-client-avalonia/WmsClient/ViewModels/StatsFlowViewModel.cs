@@ -38,7 +38,19 @@ public sealed partial class StatsFlowViewModel : ViewModelBase
 
     [ObservableProperty] private ObservableCollection<FlowRow> _items = [];
 
-    [ObservableProperty] private string _minFlowText = "区间已预填本月，点击「统计」开始查询";
+    // KPI 卡
+    [ObservableProperty] private string _totalIn = "0";
+
+    [ObservableProperty] private string _totalOut = "0";
+
+    [ObservableProperty] private string _rangeText = "";
+
+    /// <summary>流动量最小的物料（可并列），右侧卡片逐条列出。</summary>
+    [ObservableProperty] private ObservableCollection<MinFlowRow> _minFlowItems = [];
+
+    [ObservableProperty] private int _minFlowCount;
+
+    [ObservableProperty] private string _minFlowCaption = "尚未统计";
 
     [ObservableProperty] private string _statusMessage = "";
 
@@ -73,12 +85,15 @@ public sealed partial class StatsFlowViewModel : ViewModelBase
                 .Select(i => new BarChartItem($"{i.MaterialCode} {i.Name}", i.InQty, i.OutQty))
                 .ToList();
 
-            var mins = report.MinFlowMaterials;
-            MinFlowText = mins.Count == 0
+            TotalIn = Format.Decimal(report.Items.Sum(i => i.InQty));
+            TotalOut = Format.Decimal(report.Items.Sum(i => i.OutQty));
+            RangeText = $"{from.Date:M 月 d 日} — {to.Date:M 月 d 日}";
+
+            MinFlowItems = new ObservableCollection<MinFlowRow>(report.MinFlowMaterials.Select(i => new MinFlowRow(i)));
+            MinFlowCount = MinFlowItems.Count;
+            MinFlowCaption = MinFlowCount == 0
                 ? "暂无物料数据"
-                : (mins.Count == 1 ? "流动量最小的物料：" : $"流动量最小的物料（{mins.Count} 种并列）：")
-                  + string.Join("；", mins.Select(m =>
-                      $"{m.MaterialCode} {m.Name}（进仓 {Format.Decimal(m.InQty)}，出仓 {Format.Decimal(m.OutQty)}，合计 {Format.Decimal(m.TotalFlow)} {m.Unit}）"));
+                : MinFlowCount == 1 ? "流动量最小的物料" : $"流动量最小的物料（{MinFlowCount} 种并列）";
 
             StatusMessage = $"共 {report.Items.Count} 种物料"
                             + (report.Items.Count > MaxChartItems ? $"，图中仅显示流动量前 {MaxChartItems} 项，完整数据见下表" : "");
@@ -100,6 +115,17 @@ public sealed class FlowRow(MaterialFlowStat s)
     public string MaterialCode => s.MaterialCode ?? "";
     public string Name => s.Name ?? "";
     public string Spec => s.Spec ?? "";
+    public string Unit => s.Unit ?? "";
+    public string In => Format.Decimal(s.InQty);
+    public string Out => Format.Decimal(s.OutQty);
+    public string Total => Format.Decimal(s.TotalFlow);
+}
+
+/// <summary>「流动量最小」卡片的一行。</summary>
+public sealed class MinFlowRow(MaterialFlowStat s)
+{
+    public string MaterialCode => s.MaterialCode ?? "";
+    public string Name => s.Name ?? "";
     public string Unit => s.Unit ?? "";
     public string In => Format.Decimal(s.InQty);
     public string Out => Format.Decimal(s.OutQty);

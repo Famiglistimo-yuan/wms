@@ -8,7 +8,7 @@ using WmsClient.Services;
 namespace WmsClient.ViewModels;
 
 /// <summary>
-/// 进仓 / 出仓录入共用逻辑（FR-2 / FR-3）：勾选物料 + 填数量 → POST /api/stock/orders。
+/// 进仓 / 出仓录入共用逻辑（FR-2 / FR-3）：左侧勾选物料填数量，右侧「当前单据」面板汇总后 POST /api/stock/orders。
 /// 物料列表复用 /api/materials 并本地分页；跨页勾选与数量按物料 id 保留；
 /// 事务 / 乐观锁在服务端存储过程内，出库前端只做库存预校验改善体验。
 /// </summary>
@@ -48,8 +48,22 @@ public abstract partial class StockIoViewModel : ViewModelBase, IPageActivatable
 
     [ObservableProperty] private string _statusMessage = "点击查询加载物料";
 
-    /// <summary>整单预览：已勾 N 条 · 合计 X（出仓附库存不足预警）。</summary>
-    [ObservableProperty] private string _previewText = "";
+    /// <summary>右侧「当前单据」的明细：勾选的行（跨页）。</summary>
+    public ObservableCollection<StockIoRow> SelectedRows { get; } = [];
+
+    [ObservableProperty] private string _summaryText = "0";
+
+    [ObservableProperty] private string _warningText = "";
+
+    [ObservableProperty] private int _selectedCount;
+
+    public bool HasNoSelection => SelectedCount == 0;
+
+    public bool HasWarning => !string.IsNullOrEmpty(WarningText);
+
+    partial void OnSelectedCountChanged(int value) => OnPropertyChanged(nameof(HasNoSelection));
+
+    partial void OnWarningTextChanged(string value) => OnPropertyChanged(nameof(HasWarning));
 
     [ObservableProperty] private ObservableCollection<PersonOptionVO> _handlers = [];
 
@@ -91,16 +105,18 @@ public abstract partial class StockIoViewModel : ViewModelBase, IPageActivatable
                     row.IsSelected = old.IsSelected;
                     row.QuantityText = old.QuantityText;
                 }
-                row.Changed += RefreshPreview;
+                row.SelectionChanged += OnRowSelectionChanged;
+                row.QuantityChanged += OnRowQuantityChanged;
             }
             _all = fresh;
+            // 明细列表改用新行对象（旧对象属于上一批数据）
+            SelectedRows.Clear();
+            foreach (var row in _all.Where(r => r.IsSelected)) SelectedRows.Add(row);
             Pager.Total = _all.Count;
             Slice();
             State = _all.Count == 0 ? ListState.Empty : ListState.Loaded;
-            StatusMessage = $"共 {_all.Count} 条物料"
-                            + (string.IsNullOrEmpty(Keyword) ? "" : $"（关键字「{Keyword.Trim()}」）")
-                            + "，勾选并填写数量后提交";
-            RefreshPreview();
+            StatusMessage = $"共 {_all.Count} 条物料" + (string.IsNullOrEmpty(Keyword) ? "" : $"（关键字「{Keyword.Trim()}」）");
+            RefreshSummary();
         }
         catch (Exception ex)
         {
@@ -135,27 +151,42 @@ public abstract partial class StockIoViewModel : ViewModelBase, IPageActivatable
         Rows = new ObservableCollection<StockIoRow>(_all.Skip(from).Take(Pager.PageSize));
     }
 
-    private void RefreshPreview()
+    private void OnRowSelectionChanged(StockIoRow row)
     {
-        var selected = _all.Where(r => r.IsSelected).ToList();
-        if (selected.Count == 0)
+        if (row.IsSelected)
         {
-            PreviewText = "勾选需要操作的物料并填写数量…";
-            return;
+            if (!SelectedRows.Contains(row)) SelectedRows.Add(row);
         }
+        else
+        {
+            SelectedRows.Remove(row);
+        }
+        RefreshSummary();
+    }
 
+    private void OnRowQuantityChanged(StockIoRow row) => RefreshSummary();
+
+    /// <summary>重算合计与出库库存预警。</summary>
+    private void RefreshSummary()
+    {
         decimal total = 0;
         var warn = new List<string>();
-        foreach (var row in selected)
+        foreach (var row in SelectedRows)
         {
             if (row.ParsedQuantity() is not { } qty || qty <= 0) continue;
             total += qty;
             if (!Inbound && row.Stock < qty) warn.Add(row.MaterialCode);
         }
+        SelectedCount = SelectedRows.Count;
+        SummaryText = Format.Decimal(total);
+        WarningText = warn.Count == 0 ? "" : $"库存不足：{string.Join("、", warn)}";
+    }
 
-        var text = $"已勾 {selected.Count} 条 · 合计 {Format.Decimal(total)}";
-        if (warn.Count > 0) text += $"  [库存不足：{string.Join(" ", warn)}]";
-        PreviewText = text;
+    /// <summary>右侧明细里移除一项（等同取消勾选）。</summary>
+    [RelayCommand]
+    private void RemoveRow(StockIoRow? row)
+    {
+        if (row is not null) row.IsSelected = false;
     }
 
     [RelayCommand]
@@ -163,11 +194,11 @@ public abstract partial class StockIoViewModel : ViewModelBase, IPageActivatable
     {
         var items = new List<OrderItemRequest>();
         var errors = new List<string>();
-        foreach (var row in _all.Where(r => r.IsSelected))
+        foreach (var row in SelectedRows)
         {
             if (row.ParsedQuantity() is not { } qty)
             {
-                errors.Add($"物料「{row.MaterialCode} {row.Name}」未填写数量");
+                errors.Add($"物料「{row.Label}」未填写数量");
                 continue;
             }
             if (qty <= 0)
@@ -177,7 +208,7 @@ public abstract partial class StockIoViewModel : ViewModelBase, IPageActivatable
             }
             if (!Inbound && row.Stock < qty)
             {
-                errors.Add($"物料「{row.MaterialCode} {row.Name}」库存不足（当前 {row.StockStr}，申请 {Format.Decimal(qty)}）");
+                errors.Add($"物料「{row.Label}」库存不足（当前 {row.StockStr}，申请 {Format.Decimal(qty)}）");
                 continue;
             }
             items.Add(new OrderItemRequest { MaterialId = row.Id, Quantity = qty });

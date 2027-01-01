@@ -34,6 +34,15 @@ public sealed partial class PermissionAssignItem(PermissionVO perm) : Observable
         OnPropertyChanged(nameof(Choices));
         if (value) Choice = Allow;
     }
+
+    /// <summary>开关绑定用：true = 允许。</summary>
+    public bool IsAllowed
+    {
+        get => Choice == Allow;
+        set => Choice = value ? Allow : Deny;
+    }
+
+    partial void OnChoiceChanged(string value) => OnPropertyChanged(nameof(IsAllowed));
 }
 
 /// <summary>

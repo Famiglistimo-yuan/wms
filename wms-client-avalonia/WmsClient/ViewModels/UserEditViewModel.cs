@@ -15,7 +15,7 @@ public sealed partial class UserEditViewModel : ViewModelBase
 
     public override string Title => "新增用户";
 
-    public ObservableCollection<PersonOptionVO> PersonOptions { get; } = [];
+    public ObservableCollection<PersonOptionVO> Persons { get; } = [];
 
     [ObservableProperty] private string _username = "";
     [ObservableProperty] private string _password = "";
@@ -34,9 +34,9 @@ public sealed partial class UserEditViewModel : ViewModelBase
         LoadingOptions = true;
         try
         {
-            PersonOptions.Clear();
+            Persons.Clear();
             foreach (var p in await _api.GetListAsync<PersonOptionVO>("/api/users/person-options"))
-                PersonOptions.Add(p);
+                Persons.Add(p);
         }
         catch (Exception ex)
         {

@@ -646,26 +646,6 @@
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
 
-  <!-- ============================ 过渡别名（业务页重排前仍引用） ============================ -->
-  <Style Selector="Button.accent">
-    <Setter Property="Background" Value="{DynamicResource Wms.BrandGradient}" />
-    <Setter Property="Foreground" Value="{DynamicResource Wms.OnBrand}" />
-    <Setter Property="BorderThickness" Value="0" />
-    <Setter Property="FontWeight" Value="SemiBold" />
-  </Style>
-  <Style Selector="Button.accent:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource Wms.BrandGradientHover}" />
-    <Setter Property="Foreground" Value="{DynamicResource Wms.OnBrand}" />
-  </Style>
-  <Style Selector="Button.accent:pressed /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource Wms.BrandPressed}" />
-    <Setter Property="Foreground" Value="{DynamicResource Wms.OnBrand}" />
-  </Style>
-  <Style Selector="Button.toolbar">
-    <Setter Property="MinHeight" Value="36" />
-    <Setter Property="Padding" Value="14,0" />
-  </Style>
-
   <!-- ============================ 侧栏导航 ============================ -->
   <Style Selector="TextBlock.sectionHeader">
     <Setter Property="Foreground" Value="{DynamicResource Wms.SidebarSectionBrush}" />
@@ -754,5 +734,38 @@
     <Setter Property="HorizontalAlignment" Value="Right" />
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="Margin" Value="0,0,5,0" />
+  </Style>
+
+  <!-- ============================ 表单内联输入 / 空态提示 / 警告文字 ============================ -->
+  <Style Selector="TextBox.inline.bordered">
+    <Setter Property="Background" Value="{DynamicResource Wms.SurfaceBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="10,2" />
+    <Setter Property="TextAlignment" Value="Right" />
+  </Style>
+  <Style Selector="TextBox.inline:focus">
+    <Setter Property="Background" Value="{DynamicResource Wms.SurfaceBrush}" />
+  </Style>
+  <Style Selector="Border.emptyHint">
+    <Setter Property="Background" Value="{DynamicResource Wms.Surface2Brush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Wms.BorderStrongBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="10" />
+  </Style>
+  <Style Selector="TextBlock.warningText">
+    <Setter Property="Foreground" Value="{DynamicResource Wms.WarningBrush}" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+
+  <!-- ============================ KPI 卡 ============================ -->
+  <Style Selector="Border.kpi">
+    <Setter Property="Padding" Value="16,14" />
+    <Setter Property="MinHeight" Value="104" />
+  </Style>
+  <Style Selector="TextBlock.kpiValue">
+    <Setter Property="FontSize" Value="22" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{DynamicResource Wms.TextBrush}" />
   </Style>
 </Styles>

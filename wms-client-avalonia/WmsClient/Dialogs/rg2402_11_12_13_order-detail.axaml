@@ -40,6 +40,7 @@
       </DataGrid>
     </Border>
 
-    <Button Content="关闭" IsCancel="True" IsDefault="True" HorizontalAlignment="Right" MinWidth="80" HorizontalContentAlignment="Center" />
+    <Border Classes="divider" Margin="0,4,0,0" />
+    <Button Classes="primary" Content="关闭" IsCancel="True" IsDefault="True" HorizontalAlignment="Right" MinWidth="88" HorizontalContentAlignment="Center" />
   </StackPanel>
 </Window>

@@ -28,15 +28,35 @@ public sealed partial class MoreViewModel : ViewModelBase
     public string GitHubUrl => _settings.GitHubUrl;
     public ThemeService Theme => _theme;
 
-    [ObservableProperty] private string _pingStatus = "未测试";
-
     [ObservableProperty] private string _updateStatus = "";
+
+    /// <summary>连通状态：null 未测试，true 通，false 不通；测试中用 IsPinging 表示。</summary>
+    [ObservableProperty] private bool? _isOnline;
+
+    [ObservableProperty] private bool _isPinging;
+
+    public bool IsIdle => IsOnline is null && !IsPinging;
+
+    public bool IsOnlineNow => IsOnline == true;
+
+    public bool IsOffline => IsOnline == false;
+
+    partial void OnIsOnlineChanged(bool? value)
+    {
+        OnPropertyChanged(nameof(IsIdle));
+        OnPropertyChanged(nameof(IsOnlineNow));
+        OnPropertyChanged(nameof(IsOffline));
+    }
+
+    partial void OnIsPingingChanged(bool value) => OnPropertyChanged(nameof(IsIdle));
 
     [RelayCommand]
     private async Task PingAsync()
     {
-        PingStatus = "测试中…";
-        PingStatus = await _api.PingAsync() ? "连通" : "不通";
+        IsPinging = true;
+        IsOnline = null;
+        IsOnline = await _api.PingAsync();
+        IsPinging = false;
     }
 
     /// <summary>

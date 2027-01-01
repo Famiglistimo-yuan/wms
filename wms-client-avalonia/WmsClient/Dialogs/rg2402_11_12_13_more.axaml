@@ -1,38 +1,74 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:WmsClient.ViewModels"
+        xmlns:controls="using:WmsClient.Controls"
         x:Class="WmsClient.Dialogs.MoreWindow"
         x:DataType="vm:MoreViewModel"
         Title="更多" Icon="/Assets/wms.png"
-        Width="480" SizeToContent="Height" CanResize="False" ShowInTaskbar="False"
+        Width="520" SizeToContent="Height" CanResize="False" ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner">
   <StackPanel Margin="24" Spacing="14">
-    <TextBlock Text="关于 WMS" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource Wms.TextBrush}" />
-
-    <Grid ColumnDefinitions="88,*" RowDefinitions="Auto,Auto,Auto,Auto">
-      <TextBlock Grid.Row="0" Grid.Column="0" Text="当前版本" Classes="secondary formLabel" />
-      <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Spacing="10">
-        <TextBlock VerticalAlignment="Center">
-          <Run Text="Avalonia 版 v" /><Run Text="{Binding Version}" />
-        </TextBlock>
-        <Button Content="检查更新" Command="{Binding CheckUpdateCommand}" Padding="10,2" />
-        <TextBlock Text="{Binding UpdateStatus}" Classes="secondary" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="260" />
+    <!-- 头部 -->
+    <StackPanel Orientation="Horizontal" Spacing="12">
+      <Image Source="/Assets/wms.png" Width="40" Height="40" VerticalAlignment="Center" />
+      <StackPanel VerticalAlignment="Center" Spacing="2">
+        <TextBlock Text="关于 WMS" Classes="sectionTitle" />
+        <TextBlock Text="仓库管理系统 · Avalonia 客户端" Classes="caption" />
       </StackPanel>
+    </StackPanel>
 
-      <TextBlock Grid.Row="1" Grid.Column="0" Text="项目主页" Classes="secondary formLabel" Margin="0,10,12,0" />
-      <Button Grid.Row="1" Grid.Column="1" Content="前往 GitHub ↗" Command="{Binding OpenGitHubCommand}"
-              HorizontalAlignment="Left" Margin="0,10,0,0" />
+    <!-- 关于 -->
+    <Border Classes="card" Padding="16,12">
+      <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="当前版本" Classes="secondary" VerticalAlignment="Center" />
+        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Spacing="8">
+          <TextBlock Text="{Binding Version, StringFormat='Avalonia 版 v{0}'}" Classes="num" VerticalAlignment="Center" />
+          <Button Classes="ghost small" Content="检查更新" Command="{Binding CheckUpdateCommand}" />
+        </StackPanel>
+        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding UpdateStatus}" Classes="caption" TextWrapping="Wrap" Margin="0,6,0,0" />
+        <Border Grid.Row="2" Grid.ColumnSpan="2" Classes="divider" Margin="0,10,0,8" />
+        <Button Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Classes="ghost" Command="{Binding OpenGitHubCommand}" HorizontalAlignment="Left" Padding="6,2">
+          <StackPanel Orientation="Horizontal">
+            <controls:Icon Data="{StaticResource Icon.ExternalLink}" Size="14" />
+            <TextBlock Text="前往 GitHub 项目主页" Margin="6,0,0,0" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </Grid>
+    </Border>
 
-      <TextBlock Grid.Row="2" Grid.Column="0" Text="服务器" Classes="secondary formLabel" Margin="0,10,12,0" />
-      <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="10" Margin="0,10,0,0">
-        <Button Content="测试连接" Command="{Binding PingCommand}" />
-        <TextBlock Text="{Binding PingStatus}" Classes="secondary" VerticalAlignment="Center" />
-        <TextBlock Text="{Binding ServerUrl}" Classes="secondary" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
-      </StackPanel>
+    <!-- 服务器 -->
+    <TextBlock Text="服务器" Classes="sectionTitle" />
+    <Border Classes="card" Padding="16,12">
+      <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+        <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <controls:Icon Data="{StaticResource Icon.Server}" Size="16" Foreground="{DynamicResource Wms.Text3Brush}" VerticalAlignment="Center" />
+          <TextBlock Text="{Binding ServerUrl}" Classes="num" VerticalAlignment="Center" />
+        </StackPanel>
+        <Button Grid.Row="0" Grid.Column="1" Content="测试连接" Command="{Binding PingCommand}" Classes="small" />
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="6" Margin="0,8,0,0">
+          <Border Classes="badge neutral" IsVisible="{Binding IsIdle}"><TextBlock Text="未测试" /></Border>
+          <Border Classes="badge success" IsVisible="{Binding IsOnlineNow}"><TextBlock Text="连通" /></Border>
+          <Border Classes="badge danger" IsVisible="{Binding IsOffline}"><TextBlock Text="不通" /></Border>
+          <Border Classes="badge brand" IsVisible="{Binding IsPinging}"><TextBlock Text="测试中…" /></Border>
+        </StackPanel>
+      </Grid>
+    </Border>
 
-      <TextBlock Grid.Row="3" Grid.Column="0" Text="主题" Classes="secondary formLabel" Margin="0,10,12,0" />
-      <Button Grid.Row="3" Grid.Column="1" Content="{Binding Theme.ToggleLabel}" Command="{Binding ToggleThemeCommand}"
-              HorizontalAlignment="Left" Margin="0,10,0,0" />
-    </Grid>
+    <!-- 外观 -->
+    <TextBlock Text="外观" Classes="sectionTitle" />
+    <Border Classes="card" Padding="16,12">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <Panel Width="16" Height="16">
+            <controls:Icon Data="{StaticResource Icon.Sun}" IsVisible="{Binding Theme.IsDark}" />
+            <controls:Icon Data="{StaticResource Icon.Moon}" IsVisible="{Binding !Theme.IsDark}" />
+          </Panel>
+          <TextBlock Text="深浅色主题，实时生效" Classes="secondary" VerticalAlignment="Center" />
+        </StackPanel>
+        <Button Grid.Column="1" Classes="small" Content="{Binding Theme.ToggleLabel}" Command="{Binding ToggleThemeCommand}" />
+      </Grid>
+    </Border>
+
+    <Button Content="关闭" IsCancel="True" IsDefault="True" HorizontalAlignment="Right" MinWidth="80" HorizontalContentAlignment="Center" Margin="0,4,0,0" />
   </StackPanel>
 </Window>

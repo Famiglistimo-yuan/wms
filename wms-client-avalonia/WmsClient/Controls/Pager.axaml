@@ -1,18 +1,23 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:WmsClient.ViewModels"
+             xmlns:controls="using:WmsClient.Controls"
              x:Class="WmsClient.Controls.PagerControl"
              x:DataType="vm:Pager">
   <!-- DataContext = ViewModels.Pager；用法：<controls:PagerControl DataContext="{Binding Pager}" /> -->
-  <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
-    <TextBlock VerticalAlignment="Center" Classes="secondary">
+  <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
+    <TextBlock VerticalAlignment="Center" Classes="secondary" Margin="0,0,6,0">
       <Run Text="第 " /><Run Text="{Binding Page}" /><Run Text=" / " /><Run Text="{Binding TotalPages}" /><Run Text=" 页 · 共 " /><Run Text="{Binding Total}" /><Run Text=" 条" />
     </TextBlock>
-    <TextBlock Text="每页" VerticalAlignment="Center" Classes="secondary" Margin="12,0,0,0" />
-    <ComboBox ItemsSource="{Binding PageSizeOptions}" SelectedItem="{Binding PageSize}" MinWidth="72" VerticalAlignment="Center" />
-    <Button Content="上一页" Command="{Binding GoPrevCommand}" Classes="toolbar" />
-    <Button Content="下一页" Command="{Binding GoNextCommand}" Classes="toolbar" />
-    <TextBox Text="{Binding JumpText}" Width="56" MinHeight="34" KeyDown="OnJumpKeyDown" MaxLength="6" />
-    <Button Content="跳转" Command="{Binding JumpCommand}" Classes="toolbar" />
+    <TextBlock Text="每页" VerticalAlignment="Center" Classes="caption" Margin="6,0,0,0" />
+    <ComboBox ItemsSource="{Binding PageSizeOptions}" SelectedItem="{Binding PageSize}" MinWidth="72" MinHeight="30" />
+    <Button Classes="iconButton small" Command="{Binding GoPrevCommand}" Width="30" MinHeight="30" Height="30" ToolTip.Tip="上一页">
+      <controls:Icon Data="{StaticResource Icon.ChevronLeft}" Size="15" />
+    </Button>
+    <Button Classes="iconButton small" Command="{Binding GoNextCommand}" Width="30" MinHeight="30" Height="30" ToolTip.Tip="下一页">
+      <controls:Icon Data="{StaticResource Icon.ChevronRight}" Size="15" />
+    </Button>
+    <TextBox Text="{Binding JumpText}" Width="52" MinHeight="30" Padding="6,2" KeyDown="OnJumpKeyDown" MaxLength="6" TextAlignment="Center" />
+    <Button Classes="ghost" Content="跳转" Command="{Binding JumpCommand}" Padding="8,0" />
   </StackPanel>
 </UserControl>

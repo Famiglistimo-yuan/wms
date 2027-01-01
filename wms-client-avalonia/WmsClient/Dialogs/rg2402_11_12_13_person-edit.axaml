@@ -4,58 +4,77 @@
         x:Class="WmsClient.Dialogs.PersonEditDialog"
         x:DataType="vm:PersonEditViewModel"
         Title="{Binding Title}" Icon="/Assets/wms.png"
-        Width="460" SizeToContent="Height" CanResize="False" ShowInTaskbar="False"
+        Width="560" SizeToContent="Height" CanResize="False" ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner">
-  <StackPanel Margin="24" Spacing="12">
+  <StackPanel Margin="24" Spacing="14">
     <Border Classes="errorBanner" IsVisible="{Binding HasError}">
       <TextBlock Text="{Binding Error}" />
     </Border>
 
-    <Grid ColumnDefinitions="84,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
-      <TextBlock Grid.Row="0" Grid.Column="0" Text="人员代码*" Classes="formLabel" />
-      <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding PersonCode}" IsEnabled="{Binding IsCreate}" MinHeight="34" />
+    <!-- 标签在上、两列排布 -->
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowSpacing="10">
+      <StackPanel Grid.Column="0" Spacing="6">
+        <TextBlock Text="人员代码 *" Classes="caption" />
+        <TextBox Text="{Binding PersonCode}" IsEnabled="{Binding IsCreate}" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="6">
+        <TextBlock Text="姓名 *" Classes="caption" />
+        <TextBox Text="{Binding Name}" />
+      </StackPanel>
 
-      <TextBlock Grid.Row="1" Grid.Column="0" Text="姓名*" Classes="formLabel" Margin="0,8,0,0" />
-      <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Name}" MinHeight="34" Margin="0,8,0,0" />
+      <StackPanel Grid.Column="0" Spacing="6">
+        <TextBlock Text="性别 *" Classes="caption" />
+        <ComboBox ItemsSource="{Binding Genders}" SelectedItem="{Binding Gender}" HorizontalAlignment="Stretch" PlaceholderText="选择" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="6">
+        <TextBlock Text="出生日期" Classes="caption" />
+        <DatePicker SelectedDate="{Binding BirthDate}" HorizontalAlignment="Stretch" />
+      </StackPanel>
 
-      <TextBlock Grid.Row="2" Grid.Column="0" Text="性别*" Classes="formLabel" Margin="0,8,0,0" />
-      <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding Genders}" SelectedItem="{Binding Gender}"
-                HorizontalAlignment="Stretch" MinHeight="34" Margin="0,8,0,0" />
+      <StackPanel Grid.Column="0" Spacing="6">
+        <TextBlock Text="身份证号" Classes="caption" />
+        <TextBox Text="{Binding IdCard}" PlaceholderText="18 位，末位可为 X" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="6">
+        <TextBlock Text="电话" Classes="caption" />
+        <TextBox Text="{Binding Phone}" />
+      </StackPanel>
 
-      <TextBlock Grid.Row="3" Grid.Column="0" Text="出生日期" Classes="formLabel" Margin="0,8,0,0" />
-      <DatePicker Grid.Row="3" Grid.Column="1" SelectedDate="{Binding BirthDate}" HorizontalAlignment="Stretch" Margin="0,8,0,0" />
+      <StackPanel Grid.Column="0" Spacing="6">
+        <TextBlock Text="籍贯" Classes="caption" />
+        <TextBox Text="{Binding Hometown}" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="6">
+        <TextBlock Text="地址" Classes="caption" />
+        <TextBox Text="{Binding Address}" />
+      </StackPanel>
 
-      <TextBlock Grid.Row="4" Grid.Column="0" Text="身份证号" Classes="formLabel" Margin="0,8,0,0" />
-      <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding IdCard}" PlaceholderText="18 位，末位可为 X" MinHeight="34" Margin="0,8,0,0" />
-
-      <TextBlock Grid.Row="5" Grid.Column="0" Text="电话" Classes="formLabel" Margin="0,8,0,0" />
-      <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding Phone}" MinHeight="34" Margin="0,8,0,0" />
-
-      <TextBlock Grid.Row="6" Grid.Column="0" Text="籍贯" Classes="formLabel" Margin="0,8,0,0" />
-      <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding Hometown}" MinHeight="34" Margin="0,8,0,0" />
-
-      <TextBlock Grid.Row="7" Grid.Column="0" Text="地址" Classes="formLabel" Margin="0,8,0,0" />
-      <TextBox Grid.Row="7" Grid.Column="1" Text="{Binding Address}" MinHeight="34" Margin="0,8,0,0" />
-
-      <TextBlock Grid.Row="8" Grid.Column="0" Text="备注" Classes="formLabel" Margin="0,8,0,0" />
-      <TextBox Grid.Row="8" Grid.Column="1" Text="{Binding Remark}" MinHeight="34" Margin="0,8,0,0" />
+      <StackPanel Grid.Column="0" Grid.ColumnSpan="2" Spacing="6">
+        <TextBlock Text="备注" Classes="caption" />
+        <TextBox Text="{Binding Remark}" />
+      </StackPanel>
 
       <!-- 仅新增：同事务创建关联登录账号 -->
-      <StackPanel Grid.Row="9" Grid.ColumnSpan="2" IsVisible="{Binding IsCreate}" Margin="0,14,0,0" Spacing="8">
+      <StackPanel Grid.Column="0" Grid.ColumnSpan="2" IsVisible="{Binding IsCreate}" Margin="0,6,0,0" Spacing="10">
+        <Border Classes="divider" Margin="0" />
         <CheckBox Content="同时创建登录账号" IsChecked="{Binding IsCreateUser}" />
-        <Grid ColumnDefinitions="84,*" RowDefinitions="Auto,Auto" IsVisible="{Binding IsCreateUser}">
-          <TextBlock Grid.Column="0" Text="用户名" Classes="formLabel" />
-          <TextBox Grid.Column="1" Text="{Binding Username}" PlaceholderText="字母开头，4-30 位字母/数字/下划线" MinHeight="34" />
-          <TextBlock Grid.Column="0" Grid.Row="1" Text="初始口令" Classes="formLabel" Margin="0,8,0,0" />
-          <TextBox Grid.Column="1" Grid.Row="1" Text="{Binding Password}" PasswordChar="●" PlaceholderText="6-20 位字母/数字" MinHeight="34" Margin="0,8,0,0" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="12" IsVisible="{Binding IsCreateUser}">
+          <StackPanel Grid.Column="0" Spacing="6">
+            <TextBlock Text="用户名" Classes="caption" />
+            <TextBox Text="{Binding Username}" PlaceholderText="字母开头，4-30 位" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="6">
+            <TextBlock Text="初始口令" Classes="caption" />
+            <TextBox Text="{Binding Password}" PasswordChar="●" PlaceholderText="6-20 位字母/数字" />
+          </StackPanel>
         </Grid>
       </StackPanel>
-      <Border Grid.Row="10" Grid.ColumnSpan="2" Height="0" />
     </Grid>
 
-    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Margin="0,8,0,0">
-      <Button Content="取消" IsCancel="True" MinWidth="76" HorizontalContentAlignment="Center" />
-      <Button Content="保存" Classes="accent" Command="{Binding SaveCommand}" IsDefault="True" MinWidth="76" HorizontalContentAlignment="Center" />
+    <Border Classes="divider" Margin="0,4,0,0" />
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+      <Button Content="取消" IsCancel="True" MinWidth="80" HorizontalContentAlignment="Center" />
+      <Button Classes="primary" Content="保存" Command="{Binding SaveCommand}" IsDefault="True" MinWidth="88" HorizontalContentAlignment="Center" />
     </StackPanel>
   </StackPanel>
 </Window>

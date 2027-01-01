@@ -4,40 +4,50 @@
         x:Class="WmsClient.Dialogs.MaterialEditDialog"
         x:DataType="vm:MaterialEditViewModel"
         Title="{Binding Title}" Icon="/Assets/wms.png"
-        Width="460" SizeToContent="Height" CanResize="False" ShowInTaskbar="False"
+        Width="560" SizeToContent="Height" CanResize="False" ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner">
-  <StackPanel Margin="24" Spacing="12">
+  <StackPanel Margin="24" Spacing="14">
     <Border Classes="errorBanner" IsVisible="{Binding HasError}">
       <TextBlock Text="{Binding Error}" />
     </Border>
 
-    <Grid ColumnDefinitions="84,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
-      <TextBlock Grid.Row="0" Grid.Column="0" Text="物料代码*" Classes="formLabel" />
-      <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding MaterialCode}" IsEnabled="{Binding IsCreate}" MinHeight="34" />
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowSpacing="10">
+      <StackPanel Grid.Column="0" Spacing="6">
+        <TextBlock Text="物料代码 *" Classes="caption" />
+        <TextBox Text="{Binding MaterialCode}" IsEnabled="{Binding IsCreate}" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="6">
+        <TextBlock Text="名称 *" Classes="caption" />
+        <TextBox Text="{Binding Name}" />
+      </StackPanel>
 
-      <TextBlock Grid.Row="1" Grid.Column="0" Text="名称*" Classes="formLabel" Margin="0,8,0,0" />
-      <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Name}" MinHeight="34" Margin="0,8,0,0" />
-
-      <TextBlock Grid.Row="2" Grid.Column="0" Text="规格型号" Classes="formLabel" Margin="0,8,0,0" />
-      <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Spec}" MinHeight="34" Margin="0,8,0,0" />
-
+      <StackPanel Grid.Column="0" Spacing="6">
+        <TextBlock Text="规格型号" Classes="caption" />
+        <TextBox Text="{Binding Spec}" />
+      </StackPanel>
       <!-- FR-1-3-3 可选 + 可输入：AutoCompleteBox 既能下拉选预设也能手输其它单位 -->
-      <TextBlock Grid.Row="3" Grid.Column="0" Text="单位*" Classes="formLabel" Margin="0,8,0,0" />
-      <AutoCompleteBox Grid.Row="3" Grid.Column="1" ItemsSource="{Binding Units}" Text="{Binding Unit}"
-                       FilterMode="ContainsOrdinal" MinimumPrefixLength="0" MaxDropDownHeight="220"
-                       HorizontalAlignment="Stretch" MinHeight="34" Margin="0,8,0,0" />
+      <StackPanel Grid.Column="1" Spacing="6">
+        <TextBlock Text="计量单位 *" Classes="caption" />
+        <AutoCompleteBox ItemsSource="{Binding Units}" Text="{Binding Unit}"
+                         FilterMode="ContainsOrdinal" MinimumPrefixLength="0" MaxDropDownHeight="220"
+                         HorizontalAlignment="Stretch" />
+      </StackPanel>
 
-      <TextBlock Grid.Row="4" Grid.Column="0" Text="库存" Classes="formLabel" Margin="0,8,0,0" />
-      <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding Stock}" IsEnabled="{Binding IsCreate}" MinHeight="34" Margin="0,8,0,0"
-               ToolTip.Tip="库存只能经进出仓变更，编辑物料档案时不可修改" />
-
-      <TextBlock Grid.Row="5" Grid.Column="0" Text="备注" Classes="formLabel" Margin="0,8,0,0" />
-      <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding Remark}" MinHeight="34" Margin="0,8,0,0" />
+      <StackPanel Grid.Column="0" Spacing="6">
+        <TextBlock Text="库存" Classes="caption" />
+        <TextBox Text="{Binding Stock}" IsEnabled="{Binding IsCreate}"
+                 ToolTip.Tip="库存只能经进出仓变更，编辑物料档案时不可修改" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="6">
+        <TextBlock Text="备注" Classes="caption" />
+        <TextBox Text="{Binding Remark}" />
+      </StackPanel>
     </Grid>
 
-    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Margin="0,8,0,0">
-      <Button Content="取消" IsCancel="True" MinWidth="76" HorizontalContentAlignment="Center" />
-      <Button Content="保存" Classes="accent" Command="{Binding SaveCommand}" IsDefault="True" MinWidth="76" HorizontalContentAlignment="Center" />
+    <Border Classes="divider" Margin="0,4,0,0" />
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+      <Button Content="取消" IsCancel="True" MinWidth="80" HorizontalContentAlignment="Center" />
+      <Button Classes="primary" Content="保存" Command="{Binding SaveCommand}" IsDefault="True" MinWidth="88" HorizontalContentAlignment="Center" />
     </StackPanel>
   </StackPanel>
 </Window>

@@ -7,20 +7,26 @@
              x:DataType="vm:ReportLedgerViewModel">
   <DockPanel Margin="16">
     <Border DockPanel.Dock="Top" Classes="toolbar">
-      <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto">
-        <TextBlock Grid.Column="0" Text="物料" Classes="formLabel" Margin="0,0,8,0" Foreground="{DynamicResource Wms.TextBrush}" />
-        <ComboBox Grid.Column="1" ItemsSource="{Binding Materials}" SelectedItem="{Binding SelectedMaterial}" MinWidth="260" MinHeight="34">
+      <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*,Auto">
+        <TextBlock Grid.Column="0" Text="物料" Classes="formLabel" Margin="0,0,8,0" />
+        <ComboBox Grid.Column="1" ItemsSource="{Binding Materials}" SelectedItem="{Binding SelectedMaterial}" MinWidth="260" PlaceholderText="选择物料">
           <ComboBox.ItemTemplate>
             <DataTemplate x:DataType="contracts:MaterialOption">
               <TextBlock Text="{Binding Label}" />
             </DataTemplate>
           </ComboBox.ItemTemplate>
         </ComboBox>
-        <TextBlock Grid.Column="2" Text="年份" Classes="formLabel" Margin="16,0,8,0" Foreground="{DynamicResource Wms.TextBrush}" />
-        <ComboBox Grid.Column="3" ItemsSource="{Binding Years}" SelectedItem="{Binding Year}" MinWidth="90" MinHeight="34" />
-        <TextBlock Grid.Column="4" Text="格式" Classes="formLabel" Margin="16,0,8,0" Foreground="{DynamicResource Wms.TextBrush}" />
-        <ComboBox Grid.Column="5" ItemsSource="{Binding Formats}" SelectedItem="{Binding FormatLabel}" MinWidth="130" MinHeight="34" HorizontalAlignment="Left" />
-        <Button Grid.Column="6" Classes="toolbar" Content="{Binding ExportLabel}" Command="{Binding ExportCommand}" MinWidth="96" Margin="16,0,0,0" />
+        <TextBlock Grid.Column="2" Text="年份" Classes="formLabel" Margin="16,0,8,0" />
+        <ComboBox Grid.Column="3" ItemsSource="{Binding Years}" SelectedItem="{Binding Year}" MinWidth="90" />
+        <TextBlock Grid.Column="4" Text="格式" Classes="formLabel" Margin="16,0,8,0" />
+        <ComboBox Grid.Column="5" ItemsSource="{Binding Formats}" SelectedItem="{Binding FormatLabel}" MinWidth="130" />
+        <Border Grid.Column="6" Width="12" />
+        <Button Grid.Column="7" Classes="primary" Command="{Binding ExportCommand}" MinWidth="96" HorizontalAlignment="Right">
+          <StackPanel Orientation="Horizontal">
+            <controls:Icon Data="{StaticResource Icon.Download}" Size="15" />
+            <TextBlock Text="{Binding ExportLabel}" Margin="6,0,0,0" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
       </Grid>
     </Border>
 
